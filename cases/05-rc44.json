@@ -1,0 +1,51 @@
+{
+  "id": "SYW-05",
+  "title": "Texture added to reader cover rib",
+  "revision": "E",
+  "documents": {
+    "drawing": {
+      "part_number": "SYN-RC44",
+      "part_revision": "E",
+      "material": "SYN-P7",
+      "stock_thickness_mm": 2.25,
+      "ref": "SYN-RC44-DWG/E \u00a72"
+    },
+    "bom": {
+      "part_number": "SYN-RC44",
+      "part_revision": "E",
+      "material": "SYN-P7",
+      "stock_thickness_mm": 2.25,
+      "ref": "SYN-RC44-BOM/E item 20"
+    },
+    "route": {
+      "part_number": "SYN-RC44",
+      "part_revision": "E",
+      "material": "SYN-P7",
+      "stock_thickness_mm": 2.25,
+      "ref": "SYN-RC44-RT/E op 30"
+    }
+  },
+  "policy": {
+    "document_rule": "SYN-DOC-1",
+    "process_rule": {
+      "minimum_deg_by_finish": {
+        "satin": 1.1,
+        "fine_texture": 2.8
+      },
+      "ref": "SYN-MOLD-3",
+      "scope": "Straight-pull signed draft, measured along the declared pull direction. Finish-specific limits are fictional.",
+      "method_reference": "https://www.protolabs.com/resources/design-tips/improving-part-moldability-with-draft/"
+    }
+  },
+  "process": {
+    "ref": "SYN-RC44-PKT/E feature review",
+    "kind": "draft",
+    "part_revision": "E",
+    "pull_model": "straight_pull",
+    "face": "rib face F12",
+    "pull_direction": "+Z",
+    "nominal_signed_deg": 2.93,
+    "surface_finish": "fine_texture",
+    "minus_deg": 0.23
+  }
+}

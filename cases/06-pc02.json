@@ -1,0 +1,50 @@
+{
+  "id": "SYW-06",
+  "title": "Cover draft drawing omits finish on one face",
+  "revision": "B",
+  "documents": {
+    "drawing": {
+      "part_number": "SYN-PC02",
+      "part_revision": "B",
+      "material": "SYN-P4",
+      "stock_thickness_mm": 1.7,
+      "ref": "SYN-PC02-DWG/B \u00a72"
+    },
+    "bom": {
+      "part_number": "SYN-PC02",
+      "part_revision": "B",
+      "material": null,
+      "stock_thickness_mm": 1.7,
+      "ref": "SYN-PC02-BOM/B item 20"
+    },
+    "route": {
+      "part_number": "SYN-PC02",
+      "part_revision": "B",
+      "material": "SYN-P4",
+      "stock_thickness_mm": 1.7,
+      "ref": "SYN-PC02-RT/B op 30"
+    }
+  },
+  "policy": {
+    "document_rule": "SYN-DOC-1",
+    "process_rule": {
+      "minimum_deg_by_finish": {
+        "satin": 1.1,
+        "fine_texture": 2.8
+      },
+      "ref": "SYN-MOLD-3",
+      "scope": "Straight-pull signed draft, measured along the declared pull direction. Finish-specific limits are fictional.",
+      "method_reference": "https://www.protolabs.com/resources/design-tips/improving-part-moldability-with-draft/"
+    }
+  },
+  "process": {
+    "ref": "SYN-PC02-PKT/B feature review",
+    "kind": "draft",
+    "part_revision": "B",
+    "pull_model": "straight_pull",
+    "face": "inside face C4",
+    "pull_direction": "-Y",
+    "nominal_signed_deg": 2.93,
+    "minus_deg": 0.19
+  }
+}

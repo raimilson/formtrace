@@ -1,0 +1,2277 @@
+{
+  "schema": 1,
+  "mode": "meko",
+  "run_id": "formtrace-demo-v1",
+  "decisions": [
+    {
+      "case": {
+        "id": "SYW-01",
+        "title": "Sensor flag flat pattern",
+        "revision": "C",
+        "documents": {
+          "drawing": {
+            "part_number": "SYN-SF27",
+            "part_revision": "C",
+            "material": "SYN-ST1",
+            "stock_thickness_mm": 1.35,
+            "ref": "SYN-SF27-DWG/C §2"
+          },
+          "bom": {
+            "part_number": "SYN-SF27",
+            "part_revision": "C",
+            "material": "SYN-ST1",
+            "stock_thickness_mm": 1.35,
+            "ref": "SYN-SF27-BOM/C item 20"
+          },
+          "route": {
+            "part_number": "SYN-SF27",
+            "part_revision": "C",
+            "material": "SYN-ST1",
+            "stock_thickness_mm": 1.35,
+            "ref": "SYN-SF27-RT/C op 30"
+          }
+        },
+        "policy": {
+          "document_rule": "SYN-DOC-1",
+          "process_rule": {
+            "max_flat_error_mm": 0.12,
+            "ref": "SYN-BEND-2",
+            "scope": "Single bend, tangent straight lengths and setup-specific synthetic coupon. Turn is the rotation from flat.",
+            "method_reference": "https://help.autodesk.com/cloudhelp/ENU/Fusion-Sheet-Metal/files/SM-RULES-REF.htm"
+          }
+        },
+        "process": {
+          "ref": "SYN-SF27-PKT/C feature review",
+          "kind": "bend",
+          "part_revision": "C",
+          "length_reference": "straight_to_tangent",
+          "coupon_setup": "die-slot-11",
+          "planned_setup": "die-slot-11",
+          "coupon_k": 0.36,
+          "turn_deg": 73,
+          "inside_radius_mm": 1.85,
+          "thickness_mm": 1.35,
+          "straight_a_mm": 27.8,
+          "straight_b_mm": 14.6,
+          "coupon_ref": "CUP-73/C row 8",
+          "coupon_part_revision": "C",
+          "declared_flat_mm": 45.38
+        }
+      },
+      "events": [
+        {
+          "actor": "bom-reviewer",
+          "tool": "review_bom",
+          "input": {
+            "case_digest": "c4bbba85824a897f71f1a39860fb4498be44d3bffcaaad9d0046c40c8ab83063"
+          },
+          "output": {
+            "verdict": "release",
+            "evidence": [
+              "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+              "SYN-SF27-BOM/C item 20 part_number=SYN-SF27; SYN-SF27-DWG/C §2 part_number=SYN-SF27.",
+              "SYN-SF27-BOM/C item 20 part_revision=C; SYN-SF27-DWG/C §2 part_revision=C.",
+              "SYN-SF27-BOM/C item 20 material=SYN-ST1; SYN-SF27-DWG/C §2 material=SYN-ST1.",
+              "SYN-SF27-BOM/C item 20 stock_thickness_mm=1.35; SYN-SF27-DWG/C §2 stock_thickness_mm=1.35.",
+              "SYN-SF27-RT/C op 30 part_number=SYN-SF27; SYN-SF27-DWG/C §2 part_number=SYN-SF27.",
+              "SYN-SF27-RT/C op 30 part_revision=C; SYN-SF27-DWG/C §2 part_revision=C.",
+              "SYN-SF27-RT/C op 30 material=SYN-ST1; SYN-SF27-DWG/C §2 material=SYN-ST1.",
+              "SYN-SF27-RT/C op 30 stock_thickness_mm=1.35; SYN-SF27-DWG/C §2 stock_thickness_mm=1.35."
+            ],
+            "action": "Proceed to the next documentation gate within this review scope.",
+            "revision": "C"
+          }
+        },
+        {
+          "actor": "bom-reviewer",
+          "tool": "add_memory",
+          "input": {
+            "text": "contextcon::formtrace-demo-v1::SYW-01::C\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-SF27-BOM/C item 20 part_number=SYN-SF27; SYN-SF27-DWG/C §2 part_number=SYN-SF27.\",\"SYN-SF27-BOM/C item 20 part_revision=C; SYN-SF27-DWG/C §2 part_revision=C.\",\"SYN-SF27-BOM/C item 20 material=SYN-ST1; SYN-SF27-DWG/C §2 material=SYN-ST1.\",\"SYN-SF27-BOM/C item 20 stock_thickness_mm=1.35; SYN-SF27-DWG/C §2 stock_thickness_mm=1.35.\",\"SYN-SF27-RT/C op 30 part_number=SYN-SF27; SYN-SF27-DWG/C §2 part_number=SYN-SF27.\",\"SYN-SF27-RT/C op 30 part_revision=C; SYN-SF27-DWG/C §2 part_revision=C.\",\"SYN-SF27-RT/C op 30 material=SYN-ST1; SYN-SF27-DWG/C §2 material=SYN-ST1.\",\"SYN-SF27-RT/C op 30 stock_thickness_mm=1.35; SYN-SF27-DWG/C §2 stock_thickness_mm=1.35.\"],\"revision\":\"C\",\"verdict\":\"release\"}",
+            "content_digest": "5c7d02caccd81df2bed2b8729c0b688f0f8691e8a259a5aa4b79f9ca10a32de2",
+            "metadata": {
+              "context_key": "contextcon::formtrace-demo-v1::SYW-01::C",
+              "case_id": "SYW-01",
+              "revision": "C"
+            }
+          },
+          "output": {
+            "id": "c6604163-90c1-4fbf-b084-94a759ff9caa",
+            "memory": "contextcon::formtrace-demo-v1::SYW-01::C\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-SF27-BOM/C item 20 part_number=SYN-SF27; SYN-SF27-DWG/C §2 part_number=SYN-SF27.\",\"SYN-SF27-BOM/C item 20 part_revision=C; SYN-SF27-DWG/C §2 part_revision=C.\",\"SYN-SF27-BOM/C item 20 material=SYN-ST1; SYN-SF27-DWG/C §2 material=SYN-ST1.\",\"SYN-SF27-BOM/C item 20 stock_thickness_mm=1.35; SYN-SF27-DWG/C §2 stock_thickness_mm=1.35.\",\"SYN-SF27-RT/C op 30 part_number=SYN-SF27; SYN-SF27-DWG/C §2 part_number=SYN-SF27.\",\"SYN-SF27-RT/C op 30 part_revision=C; SYN-SF27-DWG/C §2 part_revision=C.\",\"SYN-SF27-RT/C op 30 material=SYN-ST1; SYN-SF27-DWG/C §2 material=SYN-ST1.\",\"SYN-SF27-RT/C op 30 stock_thickness_mm=1.35; SYN-SF27-DWG/C §2 stock_thickness_mm=1.35.\"],\"revision\":\"C\",\"verdict\":\"release\"}",
+            "event": "ADD",
+            "actor_id": null,
+            "role": "user",
+            "memory_id": "c6604163-90c1-4fbf-b084-94a759ff9caa",
+            "text": "contextcon::formtrace-demo-v1::SYW-01::C\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-SF27-BOM/C item 20 part_number=SYN-SF27; SYN-SF27-DWG/C §2 part_number=SYN-SF27.\",\"SYN-SF27-BOM/C item 20 part_revision=C; SYN-SF27-DWG/C §2 part_revision=C.\",\"SYN-SF27-BOM/C item 20 material=SYN-ST1; SYN-SF27-DWG/C §2 material=SYN-ST1.\",\"SYN-SF27-BOM/C item 20 stock_thickness_mm=1.35; SYN-SF27-DWG/C §2 stock_thickness_mm=1.35.\",\"SYN-SF27-RT/C op 30 part_number=SYN-SF27; SYN-SF27-DWG/C §2 part_number=SYN-SF27.\",\"SYN-SF27-RT/C op 30 part_revision=C; SYN-SF27-DWG/C §2 part_revision=C.\",\"SYN-SF27-RT/C op 30 material=SYN-ST1; SYN-SF27-DWG/C §2 material=SYN-ST1.\",\"SYN-SF27-RT/C op 30 stock_thickness_mm=1.35; SYN-SF27-DWG/C §2 stock_thickness_mm=1.35.\"],\"revision\":\"C\",\"verdict\":\"release\"}"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "verify_process",
+          "input": {
+            "case_digest": "c4bbba85824a897f71f1a39860fb4498be44d3bffcaaad9d0046c40c8ab83063"
+          },
+          "output": {
+            "verdict": "release",
+            "evidence": [
+              "SYN-SF27-PKT/C feature review against SYN-BEND-2: Single bend, tangent straight lengths and setup-specific synthetic coupon. Turn is the rotation from flat.",
+              "Context reference for method only: https://help.autodesk.com/cloudhelp/ENU/Fusion-Sheet-Metal/files/SM-RULES-REF.htm",
+              "Coupon CUP-73/C row 8 provides K=0.36; neutral arc = radians(73 deg) × (1.85 mm + K × 1.35 mm) = 2.976 mm.",
+              "Tangent straights 27.8 + 14.6 mm plus neutral arc = 45.376 mm; declared 45.380 mm; difference 0.004 mm vs. allowed 0.120 mm."
+            ],
+            "action": "Proceed to the next documentation gate within this review scope.",
+            "revision": "C"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "search_memory",
+          "input": {
+            "query": "contextcon::formtrace-demo-v1::SYW-01::C",
+            "limit": 5
+          },
+          "output": [
+            {
+              "id": "c6604163-90c1-4fbf-b084-94a759ff9caa",
+              "memory": "contextcon::formtrace-demo-v1::SYW-01::C\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-SF27-BOM/C item 20 part_number=SYN-SF27; SYN-SF27-DWG/C §2 part_number=SYN-SF27.\",\"SYN-SF27-BOM/C item 20 part_revision=C; SYN-SF27-DWG/C §2 part_revision=C.\",\"SYN-SF27-BOM/C item 20 material=SYN-ST1; SYN-SF27-DWG/C §2 material=SYN-ST1.\",\"SYN-SF27-BOM/C item 20 stock_thickness_mm=1.35; SYN-SF27-DWG/C §2 stock_thickness_mm=1.35.\",\"SYN-SF27-RT/C op 30 part_number=SYN-SF27; SYN-SF27-DWG/C §2 part_number=SYN-SF27.\",\"SYN-SF27-RT/C op 30 part_revision=C; SYN-SF27-DWG/C §2 part_revision=C.\",\"SYN-SF27-RT/C op 30 material=SYN-ST1; SYN-SF27-DWG/C §2 material=SYN-ST1.\",\"SYN-SF27-RT/C op 30 stock_thickness_mm=1.35; SYN-SF27-DWG/C §2 stock_thickness_mm=1.35.\"],\"revision\":\"C\",\"verdict\":\"release\"}",
+              "hash": "059add1f945e94c13d5c6312c6c29849",
+              "metadata": {
+                "case_id": "SYW-01",
+                "context_key": "contextcon::formtrace-demo-v1::SYW-01::C",
+                "meko_agent_id": "bom-reviewer",
+                "meko_conversation_id": "1261d05317d5753aed8465c931fb345a",
+                "meko_datapack_id": "6eb56214-a7cc-4bfe-8694-9589fad968b6",
+                "meko_user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+                "revision": "C"
+              },
+              "score": 0.2733823290343955,
+              "raw_similarity_score": 0.4578434228897095,
+              "created_at": "2026-12-21T20:50:14.871Z",
+              "updated_at": "2026-12-21T20:50:14.874Z",
+              "user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+              "agent_id": "bom-reviewer",
+              "run_id": "1261d05317d5753aed8465c931fb345a",
+              "role": "user",
+              "memory_id": "c6604163-90c1-4fbf-b084-94a759ff9caa",
+              "text": "contextcon::formtrace-demo-v1::SYW-01::C\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-SF27-BOM/C item 20 part_number=SYN-SF27; SYN-SF27-DWG/C §2 part_number=SYN-SF27.\",\"SYN-SF27-BOM/C item 20 part_revision=C; SYN-SF27-DWG/C §2 part_revision=C.\",\"SYN-SF27-BOM/C item 20 material=SYN-ST1; SYN-SF27-DWG/C §2 material=SYN-ST1.\",\"SYN-SF27-BOM/C item 20 stock_thickness_mm=1.35; SYN-SF27-DWG/C §2 stock_thickness_mm=1.35.\",\"SYN-SF27-RT/C op 30 part_number=SYN-SF27; SYN-SF27-DWG/C §2 part_number=SYN-SF27.\",\"SYN-SF27-RT/C op 30 part_revision=C; SYN-SF27-DWG/C §2 part_revision=C.\",\"SYN-SF27-RT/C op 30 material=SYN-ST1; SYN-SF27-DWG/C §2 material=SYN-ST1.\",\"SYN-SF27-RT/C op 30 stock_thickness_mm=1.35; SYN-SF27-DWG/C §2 stock_thickness_mm=1.35.\"],\"revision\":\"C\",\"verdict\":\"release\"}"
+            }
+          ]
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "decide",
+          "input": {
+            "process": {
+              "verdict": "release",
+              "evidence": [
+                "SYN-SF27-PKT/C feature review against SYN-BEND-2: Single bend, tangent straight lengths and setup-specific synthetic coupon. Turn is the rotation from flat.",
+                "Context reference for method only: https://help.autodesk.com/cloudhelp/ENU/Fusion-Sheet-Metal/files/SM-RULES-REF.htm",
+                "Coupon CUP-73/C row 8 provides K=0.36; neutral arc = radians(73 deg) × (1.85 mm + K × 1.35 mm) = 2.976 mm.",
+                "Tangent straights 27.8 + 14.6 mm plus neutral arc = 45.376 mm; declared 45.380 mm; difference 0.004 mm vs. allowed 0.120 mm."
+              ],
+              "action": "Proceed to the next documentation gate within this review scope.",
+              "revision": "C"
+            },
+            "recovered_bom": {
+              "action": "Proceed to the next documentation gate within this review scope.",
+              "evidence": [
+                "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+                "SYN-SF27-BOM/C item 20 part_number=SYN-SF27; SYN-SF27-DWG/C §2 part_number=SYN-SF27.",
+                "SYN-SF27-BOM/C item 20 part_revision=C; SYN-SF27-DWG/C §2 part_revision=C.",
+                "SYN-SF27-BOM/C item 20 material=SYN-ST1; SYN-SF27-DWG/C §2 material=SYN-ST1.",
+                "SYN-SF27-BOM/C item 20 stock_thickness_mm=1.35; SYN-SF27-DWG/C §2 stock_thickness_mm=1.35.",
+                "SYN-SF27-RT/C op 30 part_number=SYN-SF27; SYN-SF27-DWG/C §2 part_number=SYN-SF27.",
+                "SYN-SF27-RT/C op 30 part_revision=C; SYN-SF27-DWG/C §2 part_revision=C.",
+                "SYN-SF27-RT/C op 30 material=SYN-ST1; SYN-SF27-DWG/C §2 material=SYN-ST1.",
+                "SYN-SF27-RT/C op 30 stock_thickness_mm=1.35; SYN-SF27-DWG/C §2 stock_thickness_mm=1.35."
+              ],
+              "revision": "C",
+              "verdict": "release"
+            },
+            "context_status": "was verified"
+          },
+          "output": {
+            "verdict": "release",
+            "basis": "Process check returned release; same-revision BOM review returned release. The more restrictive verdict governs.",
+            "process_only": "release",
+            "context_influenced_verdict": false
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "SYW-02",
+        "title": "Guard return flange reissued with outside dimensions",
+        "revision": "F",
+        "documents": {
+          "drawing": {
+            "part_number": "SYN-GR64",
+            "part_revision": "F",
+            "material": "SYN-ST3",
+            "stock_thickness_mm": 1.15,
+            "ref": "SYN-GR64-DWG/F §2"
+          },
+          "bom": {
+            "part_number": "SYN-GR64",
+            "part_revision": "F",
+            "material": "SYN-ST3",
+            "stock_thickness_mm": 1.15,
+            "ref": "SYN-GR64-BOM/F item 20"
+          },
+          "route": {
+            "part_number": "SYN-GR64",
+            "part_revision": "E",
+            "material": "SYN-ST3",
+            "stock_thickness_mm": 1.15,
+            "ref": "SYN-GR64-RT/E op 30"
+          }
+        },
+        "policy": {
+          "document_rule": "SYN-DOC-1",
+          "process_rule": {
+            "max_flat_error_mm": 0.12,
+            "ref": "SYN-BEND-2",
+            "scope": "Single bend, tangent straight lengths and setup-specific synthetic coupon. Turn is the rotation from flat.",
+            "method_reference": "https://help.autodesk.com/cloudhelp/ENU/Fusion-Sheet-Metal/files/SM-RULES-REF.htm"
+          }
+        },
+        "process": {
+          "ref": "SYN-GR64-PKT/F feature review",
+          "kind": "bend",
+          "part_revision": "F",
+          "length_reference": "outside_intersection",
+          "coupon_setup": "die-slot-11",
+          "planned_setup": "die-slot-11",
+          "coupon_k": 0.36,
+          "turn_deg": 63,
+          "inside_radius_mm": 1.6,
+          "thickness_mm": 1.15,
+          "straight_a_mm": 31.6,
+          "straight_b_mm": 19.4,
+          "coupon_ref": "CUP-63/F row 4",
+          "coupon_part_revision": "F",
+          "declared_flat_mm": 53.2
+        }
+      },
+      "events": [
+        {
+          "actor": "bom-reviewer",
+          "tool": "review_bom",
+          "input": {
+            "case_digest": "004b55402882d30a6885736c4810d122a946dc67e31377b6b697c2ab02d30f7f"
+          },
+          "output": {
+            "verdict": "correct",
+            "evidence": [
+              "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+              "SYN-GR64-BOM/F item 20 part_number=SYN-GR64; SYN-GR64-DWG/F §2 part_number=SYN-GR64.",
+              "SYN-GR64-BOM/F item 20 part_revision=F; SYN-GR64-DWG/F §2 part_revision=F.",
+              "SYN-GR64-BOM/F item 20 material=SYN-ST3; SYN-GR64-DWG/F §2 material=SYN-ST3.",
+              "SYN-GR64-BOM/F item 20 stock_thickness_mm=1.15; SYN-GR64-DWG/F §2 stock_thickness_mm=1.15.",
+              "SYN-GR64-RT/E op 30 part_number=SYN-GR64; SYN-GR64-DWG/F §2 part_number=SYN-GR64.",
+              "SYN-GR64-RT/E op 30 material=SYN-ST3; SYN-GR64-DWG/F §2 material=SYN-ST3.",
+              "SYN-GR64-RT/E op 30 stock_thickness_mm=1.15; SYN-GR64-DWG/F §2 stock_thickness_mm=1.15.",
+              "SYN-GR64-RT/E op 30 part_revision=E; SYN-GR64-DWG/F §2 part_revision=F."
+            ],
+            "action": "Reconcile the listed BOM or route fields with the controlled drawing and repeat review.",
+            "revision": "F"
+          }
+        },
+        {
+          "actor": "bom-reviewer",
+          "tool": "add_memory",
+          "input": {
+            "text": "contextcon::formtrace-demo-v1::SYW-02::F\n{\"action\":\"Reconcile the listed BOM or route fields with the controlled drawing and repeat review.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-GR64-BOM/F item 20 part_number=SYN-GR64; SYN-GR64-DWG/F §2 part_number=SYN-GR64.\",\"SYN-GR64-BOM/F item 20 part_revision=F; SYN-GR64-DWG/F §2 part_revision=F.\",\"SYN-GR64-BOM/F item 20 material=SYN-ST3; SYN-GR64-DWG/F §2 material=SYN-ST3.\",\"SYN-GR64-BOM/F item 20 stock_thickness_mm=1.15; SYN-GR64-DWG/F §2 stock_thickness_mm=1.15.\",\"SYN-GR64-RT/E op 30 part_number=SYN-GR64; SYN-GR64-DWG/F §2 part_number=SYN-GR64.\",\"SYN-GR64-RT/E op 30 material=SYN-ST3; SYN-GR64-DWG/F §2 material=SYN-ST3.\",\"SYN-GR64-RT/E op 30 stock_thickness_mm=1.15; SYN-GR64-DWG/F §2 stock_thickness_mm=1.15.\",\"SYN-GR64-RT/E op 30 part_revision=E; SYN-GR64-DWG/F §2 part_revision=F.\"],\"revision\":\"F\",\"verdict\":\"correct\"}",
+            "content_digest": "11cbd280aad5ff04a0d1217d8d990177a66abdd2f537b8690a4160a274c0e2d4",
+            "metadata": {
+              "context_key": "contextcon::formtrace-demo-v1::SYW-02::F",
+              "case_id": "SYW-02",
+              "revision": "F"
+            }
+          },
+          "output": {
+            "id": "5625d2c6-acd0-4578-b5ff-65b92397268a",
+            "memory": "contextcon::formtrace-demo-v1::SYW-02::F\n{\"action\":\"Reconcile the listed BOM or route fields with the controlled drawing and repeat review.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-GR64-BOM/F item 20 part_number=SYN-GR64; SYN-GR64-DWG/F §2 part_number=SYN-GR64.\",\"SYN-GR64-BOM/F item 20 part_revision=F; SYN-GR64-DWG/F §2 part_revision=F.\",\"SYN-GR64-BOM/F item 20 material=SYN-ST3; SYN-GR64-DWG/F §2 material=SYN-ST3.\",\"SYN-GR64-BOM/F item 20 stock_thickness_mm=1.15; SYN-GR64-DWG/F §2 stock_thickness_mm=1.15.\",\"SYN-GR64-RT/E op 30 part_number=SYN-GR64; SYN-GR64-DWG/F §2 part_number=SYN-GR64.\",\"SYN-GR64-RT/E op 30 material=SYN-ST3; SYN-GR64-DWG/F §2 material=SYN-ST3.\",\"SYN-GR64-RT/E op 30 stock_thickness_mm=1.15; SYN-GR64-DWG/F §2 stock_thickness_mm=1.15.\",\"SYN-GR64-RT/E op 30 part_revision=E; SYN-GR64-DWG/F §2 part_revision=F.\"],\"revision\":\"F\",\"verdict\":\"correct\"}",
+            "event": "ADD",
+            "actor_id": null,
+            "role": "user",
+            "memory_id": "5625d2c6-acd0-4578-b5ff-65b92397268a",
+            "text": "contextcon::formtrace-demo-v1::SYW-02::F\n{\"action\":\"Reconcile the listed BOM or route fields with the controlled drawing and repeat review.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-GR64-BOM/F item 20 part_number=SYN-GR64; SYN-GR64-DWG/F §2 part_number=SYN-GR64.\",\"SYN-GR64-BOM/F item 20 part_revision=F; SYN-GR64-DWG/F §2 part_revision=F.\",\"SYN-GR64-BOM/F item 20 material=SYN-ST3; SYN-GR64-DWG/F §2 material=SYN-ST3.\",\"SYN-GR64-BOM/F item 20 stock_thickness_mm=1.15; SYN-GR64-DWG/F §2 stock_thickness_mm=1.15.\",\"SYN-GR64-RT/E op 30 part_number=SYN-GR64; SYN-GR64-DWG/F §2 part_number=SYN-GR64.\",\"SYN-GR64-RT/E op 30 material=SYN-ST3; SYN-GR64-DWG/F §2 material=SYN-ST3.\",\"SYN-GR64-RT/E op 30 stock_thickness_mm=1.15; SYN-GR64-DWG/F §2 stock_thickness_mm=1.15.\",\"SYN-GR64-RT/E op 30 part_revision=E; SYN-GR64-DWG/F §2 part_revision=F.\"],\"revision\":\"F\",\"verdict\":\"correct\"}"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "verify_process",
+          "input": {
+            "case_digest": "004b55402882d30a6885736c4810d122a946dc67e31377b6b697c2ab02d30f7f"
+          },
+          "output": {
+            "verdict": "human_review",
+            "evidence": [
+              "SYN-GR64-PKT/F feature review against SYN-BEND-2: Single bend, tangent straight lengths and setup-specific synthetic coupon. Turn is the rotation from flat.",
+              "Context reference for method only: https://help.autodesk.com/cloudhelp/ENU/Fusion-Sheet-Metal/files/SM-RULES-REF.htm",
+              "Dimension reference is outside_intersection; the rule requires straight lengths to tangency."
+            ],
+            "action": "Obtain tangent dimensions or an explicitly approved conversion.",
+            "revision": "F"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "search_memory",
+          "input": {
+            "query": "contextcon::formtrace-demo-v1::SYW-02::F",
+            "limit": 5
+          },
+          "output": [
+            {
+              "id": "5625d2c6-acd0-4578-b5ff-65b92397268a",
+              "memory": "contextcon::formtrace-demo-v1::SYW-02::F\n{\"action\":\"Reconcile the listed BOM or route fields with the controlled drawing and repeat review.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-GR64-BOM/F item 20 part_number=SYN-GR64; SYN-GR64-DWG/F §2 part_number=SYN-GR64.\",\"SYN-GR64-BOM/F item 20 part_revision=F; SYN-GR64-DWG/F §2 part_revision=F.\",\"SYN-GR64-BOM/F item 20 material=SYN-ST3; SYN-GR64-DWG/F §2 material=SYN-ST3.\",\"SYN-GR64-BOM/F item 20 stock_thickness_mm=1.15; SYN-GR64-DWG/F §2 stock_thickness_mm=1.15.\",\"SYN-GR64-RT/E op 30 part_number=SYN-GR64; SYN-GR64-DWG/F §2 part_number=SYN-GR64.\",\"SYN-GR64-RT/E op 30 material=SYN-ST3; SYN-GR64-DWG/F §2 material=SYN-ST3.\",\"SYN-GR64-RT/E op 30 stock_thickness_mm=1.15; SYN-GR64-DWG/F §2 stock_thickness_mm=1.15.\",\"SYN-GR64-RT/E op 30 part_revision=E; SYN-GR64-DWG/F §2 part_revision=F.\"],\"revision\":\"F\",\"verdict\":\"correct\"}",
+              "hash": "6c3f8171b2f50f7a7811bfb31dbf1dbb",
+              "metadata": {
+                "case_id": "SYW-02",
+                "context_key": "contextcon::formtrace-demo-v1::SYW-02::F",
+                "meko_agent_id": "bom-reviewer",
+                "meko_conversation_id": "8f71c2aa24752f55ea54a8cce270856e",
+                "meko_datapack_id": "6eb56214-a7cc-4bfe-8694-9589fad968b6",
+                "meko_user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+                "revision": "F"
+              },
+              "score": 0.30919566479549554,
+              "raw_similarity_score": 0.490037739276886,
+              "created_at": "2026-12-21T20:50:14.904Z",
+              "updated_at": "2026-12-21T20:50:14.905Z",
+              "user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+              "agent_id": "bom-reviewer",
+              "run_id": "8f71c2aa24752f55ea54a8cce270856e",
+              "role": "user",
+              "memory_id": "5625d2c6-acd0-4578-b5ff-65b92397268a",
+              "text": "contextcon::formtrace-demo-v1::SYW-02::F\n{\"action\":\"Reconcile the listed BOM or route fields with the controlled drawing and repeat review.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-GR64-BOM/F item 20 part_number=SYN-GR64; SYN-GR64-DWG/F §2 part_number=SYN-GR64.\",\"SYN-GR64-BOM/F item 20 part_revision=F; SYN-GR64-DWG/F §2 part_revision=F.\",\"SYN-GR64-BOM/F item 20 material=SYN-ST3; SYN-GR64-DWG/F §2 material=SYN-ST3.\",\"SYN-GR64-BOM/F item 20 stock_thickness_mm=1.15; SYN-GR64-DWG/F §2 stock_thickness_mm=1.15.\",\"SYN-GR64-RT/E op 30 part_number=SYN-GR64; SYN-GR64-DWG/F §2 part_number=SYN-GR64.\",\"SYN-GR64-RT/E op 30 material=SYN-ST3; SYN-GR64-DWG/F §2 material=SYN-ST3.\",\"SYN-GR64-RT/E op 30 stock_thickness_mm=1.15; SYN-GR64-DWG/F §2 stock_thickness_mm=1.15.\",\"SYN-GR64-RT/E op 30 part_revision=E; SYN-GR64-DWG/F §2 part_revision=F.\"],\"revision\":\"F\",\"verdict\":\"correct\"}"
+            }
+          ]
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "decide",
+          "input": {
+            "process": {
+              "verdict": "human_review",
+              "evidence": [
+                "SYN-GR64-PKT/F feature review against SYN-BEND-2: Single bend, tangent straight lengths and setup-specific synthetic coupon. Turn is the rotation from flat.",
+                "Context reference for method only: https://help.autodesk.com/cloudhelp/ENU/Fusion-Sheet-Metal/files/SM-RULES-REF.htm",
+                "Dimension reference is outside_intersection; the rule requires straight lengths to tangency."
+              ],
+              "action": "Obtain tangent dimensions or an explicitly approved conversion.",
+              "revision": "F"
+            },
+            "recovered_bom": {
+              "action": "Reconcile the listed BOM or route fields with the controlled drawing and repeat review.",
+              "evidence": [
+                "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+                "SYN-GR64-BOM/F item 20 part_number=SYN-GR64; SYN-GR64-DWG/F §2 part_number=SYN-GR64.",
+                "SYN-GR64-BOM/F item 20 part_revision=F; SYN-GR64-DWG/F §2 part_revision=F.",
+                "SYN-GR64-BOM/F item 20 material=SYN-ST3; SYN-GR64-DWG/F §2 material=SYN-ST3.",
+                "SYN-GR64-BOM/F item 20 stock_thickness_mm=1.15; SYN-GR64-DWG/F §2 stock_thickness_mm=1.15.",
+                "SYN-GR64-RT/E op 30 part_number=SYN-GR64; SYN-GR64-DWG/F §2 part_number=SYN-GR64.",
+                "SYN-GR64-RT/E op 30 material=SYN-ST3; SYN-GR64-DWG/F §2 material=SYN-ST3.",
+                "SYN-GR64-RT/E op 30 stock_thickness_mm=1.15; SYN-GR64-DWG/F §2 stock_thickness_mm=1.15.",
+                "SYN-GR64-RT/E op 30 part_revision=E; SYN-GR64-DWG/F §2 part_revision=F."
+              ],
+              "revision": "F",
+              "verdict": "correct"
+            },
+            "context_status": "was verified"
+          },
+          "output": {
+            "verdict": "human_review",
+            "basis": "Process check returned human_review; same-revision BOM review returned correct. The more restrictive verdict governs.",
+            "process_only": "human_review",
+            "context_influenced_verdict": false
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "SYW-03",
+        "title": "Optical stop pocket with a floor-fillet callout",
+        "revision": "B",
+        "documents": {
+          "drawing": {
+            "part_number": "SYN-OP13",
+            "part_revision": "B",
+            "material": "SYN-AL4",
+            "stock_thickness_mm": 7.6,
+            "ref": "SYN-OP13-DWG/B §2"
+          },
+          "bom": {
+            "part_number": "SYN-OP13",
+            "part_revision": "B",
+            "material": "SYN-AL4",
+            "stock_thickness_mm": 7.6,
+            "ref": "SYN-OP13-BOM/B item 20"
+          },
+          "route": {
+            "part_number": "SYN-OP13",
+            "part_revision": "B",
+            "material": "SYN-AL4",
+            "stock_thickness_mm": 7.6,
+            "ref": "SYN-OP13-RT/B op 30"
+          }
+        },
+        "policy": {
+          "document_rule": "SYN-DOC-1",
+          "process_rule": {
+            "radial_reserve_mm": 0.18,
+            "ref": "SYN-MILL-4",
+            "scope": "Concave wall corner in the plane normal to an axially approaching cutter.",
+            "method_reference": "https://www.protolabs.com/services/cnc-machining/cnc-milling/design-guidelines/"
+          }
+        },
+        "process": {
+          "ref": "SYN-OP13-PKT/B feature review",
+          "kind": "milling",
+          "part_revision": "B",
+          "geometry": "concave_planar_wall",
+          "approach": "axial",
+          "cutter_max_diameter_mm": 5.7,
+          "corner_nominal_mm": 2.96,
+          "corner_minus_mm": 0.11,
+          "floor_fillet_mm": 0.4
+        }
+      },
+      "events": [
+        {
+          "actor": "bom-reviewer",
+          "tool": "review_bom",
+          "input": {
+            "case_digest": "5d2500cd4d70388f1739e63ae365dbadc419f715df1229387fd62d6255a5beff"
+          },
+          "output": {
+            "verdict": "release",
+            "evidence": [
+              "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+              "SYN-OP13-BOM/B item 20 part_number=SYN-OP13; SYN-OP13-DWG/B §2 part_number=SYN-OP13.",
+              "SYN-OP13-BOM/B item 20 part_revision=B; SYN-OP13-DWG/B §2 part_revision=B.",
+              "SYN-OP13-BOM/B item 20 material=SYN-AL4; SYN-OP13-DWG/B §2 material=SYN-AL4.",
+              "SYN-OP13-BOM/B item 20 stock_thickness_mm=7.6; SYN-OP13-DWG/B §2 stock_thickness_mm=7.6.",
+              "SYN-OP13-RT/B op 30 part_number=SYN-OP13; SYN-OP13-DWG/B §2 part_number=SYN-OP13.",
+              "SYN-OP13-RT/B op 30 part_revision=B; SYN-OP13-DWG/B §2 part_revision=B.",
+              "SYN-OP13-RT/B op 30 material=SYN-AL4; SYN-OP13-DWG/B §2 material=SYN-AL4.",
+              "SYN-OP13-RT/B op 30 stock_thickness_mm=7.6; SYN-OP13-DWG/B §2 stock_thickness_mm=7.6."
+            ],
+            "action": "Proceed to the next documentation gate within this review scope.",
+            "revision": "B"
+          }
+        },
+        {
+          "actor": "bom-reviewer",
+          "tool": "add_memory",
+          "input": {
+            "text": "contextcon::formtrace-demo-v1::SYW-03::B\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-OP13-BOM/B item 20 part_number=SYN-OP13; SYN-OP13-DWG/B §2 part_number=SYN-OP13.\",\"SYN-OP13-BOM/B item 20 part_revision=B; SYN-OP13-DWG/B §2 part_revision=B.\",\"SYN-OP13-BOM/B item 20 material=SYN-AL4; SYN-OP13-DWG/B §2 material=SYN-AL4.\",\"SYN-OP13-BOM/B item 20 stock_thickness_mm=7.6; SYN-OP13-DWG/B §2 stock_thickness_mm=7.6.\",\"SYN-OP13-RT/B op 30 part_number=SYN-OP13; SYN-OP13-DWG/B §2 part_number=SYN-OP13.\",\"SYN-OP13-RT/B op 30 part_revision=B; SYN-OP13-DWG/B §2 part_revision=B.\",\"SYN-OP13-RT/B op 30 material=SYN-AL4; SYN-OP13-DWG/B §2 material=SYN-AL4.\",\"SYN-OP13-RT/B op 30 stock_thickness_mm=7.6; SYN-OP13-DWG/B §2 stock_thickness_mm=7.6.\"],\"revision\":\"B\",\"verdict\":\"release\"}",
+            "content_digest": "13c70d68b3c068849841fec3e2895ff46eeccee1126f83efa82317c2ef5b182a",
+            "metadata": {
+              "context_key": "contextcon::formtrace-demo-v1::SYW-03::B",
+              "case_id": "SYW-03",
+              "revision": "B"
+            }
+          },
+          "output": {
+            "id": "b79664b2-3606-436c-814b-22c06143b808",
+            "memory": "contextcon::formtrace-demo-v1::SYW-03::B\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-OP13-BOM/B item 20 part_number=SYN-OP13; SYN-OP13-DWG/B §2 part_number=SYN-OP13.\",\"SYN-OP13-BOM/B item 20 part_revision=B; SYN-OP13-DWG/B §2 part_revision=B.\",\"SYN-OP13-BOM/B item 20 material=SYN-AL4; SYN-OP13-DWG/B §2 material=SYN-AL4.\",\"SYN-OP13-BOM/B item 20 stock_thickness_mm=7.6; SYN-OP13-DWG/B §2 stock_thickness_mm=7.6.\",\"SYN-OP13-RT/B op 30 part_number=SYN-OP13; SYN-OP13-DWG/B §2 part_number=SYN-OP13.\",\"SYN-OP13-RT/B op 30 part_revision=B; SYN-OP13-DWG/B §2 part_revision=B.\",\"SYN-OP13-RT/B op 30 material=SYN-AL4; SYN-OP13-DWG/B §2 material=SYN-AL4.\",\"SYN-OP13-RT/B op 30 stock_thickness_mm=7.6; SYN-OP13-DWG/B §2 stock_thickness_mm=7.6.\"],\"revision\":\"B\",\"verdict\":\"release\"}",
+            "event": "ADD",
+            "actor_id": null,
+            "role": "user",
+            "memory_id": "b79664b2-3606-436c-814b-22c06143b808",
+            "text": "contextcon::formtrace-demo-v1::SYW-03::B\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-OP13-BOM/B item 20 part_number=SYN-OP13; SYN-OP13-DWG/B §2 part_number=SYN-OP13.\",\"SYN-OP13-BOM/B item 20 part_revision=B; SYN-OP13-DWG/B §2 part_revision=B.\",\"SYN-OP13-BOM/B item 20 material=SYN-AL4; SYN-OP13-DWG/B §2 material=SYN-AL4.\",\"SYN-OP13-BOM/B item 20 stock_thickness_mm=7.6; SYN-OP13-DWG/B §2 stock_thickness_mm=7.6.\",\"SYN-OP13-RT/B op 30 part_number=SYN-OP13; SYN-OP13-DWG/B §2 part_number=SYN-OP13.\",\"SYN-OP13-RT/B op 30 part_revision=B; SYN-OP13-DWG/B §2 part_revision=B.\",\"SYN-OP13-RT/B op 30 material=SYN-AL4; SYN-OP13-DWG/B §2 material=SYN-AL4.\",\"SYN-OP13-RT/B op 30 stock_thickness_mm=7.6; SYN-OP13-DWG/B §2 stock_thickness_mm=7.6.\"],\"revision\":\"B\",\"verdict\":\"release\"}"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "verify_process",
+          "input": {
+            "case_digest": "5d2500cd4d70388f1739e63ae365dbadc419f715df1229387fd62d6255a5beff"
+          },
+          "output": {
+            "verdict": "correct",
+            "evidence": [
+              "SYN-OP13-PKT/B feature review against SYN-MILL-4: Concave wall corner in the plane normal to an axially approaching cutter.",
+              "Context reference for method only: https://www.protolabs.com/services/cnc-machining/cnc-milling/design-guidelines/",
+              "Minimum in-plane corner radius = 2.96 − 0.11 = 2.850 mm; maximum cutter radius = 2.850 mm; rule requires 3.030 mm with radial reserve. Floor fillet is outside this calculation."
+            ],
+            "action": "Revise the in-plane internal radius or specify a smaller qualified cutter in the route.",
+            "revision": "B"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "search_memory",
+          "input": {
+            "query": "contextcon::formtrace-demo-v1::SYW-03::B",
+            "limit": 5
+          },
+          "output": [
+            {
+              "id": "b79664b2-3606-436c-814b-22c06143b808",
+              "memory": "contextcon::formtrace-demo-v1::SYW-03::B\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-OP13-BOM/B item 20 part_number=SYN-OP13; SYN-OP13-DWG/B §2 part_number=SYN-OP13.\",\"SYN-OP13-BOM/B item 20 part_revision=B; SYN-OP13-DWG/B §2 part_revision=B.\",\"SYN-OP13-BOM/B item 20 material=SYN-AL4; SYN-OP13-DWG/B §2 material=SYN-AL4.\",\"SYN-OP13-BOM/B item 20 stock_thickness_mm=7.6; SYN-OP13-DWG/B §2 stock_thickness_mm=7.6.\",\"SYN-OP13-RT/B op 30 part_number=SYN-OP13; SYN-OP13-DWG/B §2 part_number=SYN-OP13.\",\"SYN-OP13-RT/B op 30 part_revision=B; SYN-OP13-DWG/B §2 part_revision=B.\",\"SYN-OP13-RT/B op 30 material=SYN-AL4; SYN-OP13-DWG/B §2 material=SYN-AL4.\",\"SYN-OP13-RT/B op 30 stock_thickness_mm=7.6; SYN-OP13-DWG/B §2 stock_thickness_mm=7.6.\"],\"revision\":\"B\",\"verdict\":\"release\"}",
+              "hash": "8c069e5746afd789757e2fa37f662c4b",
+              "metadata": {
+                "case_id": "SYW-03",
+                "context_key": "contextcon::formtrace-demo-v1::SYW-03::B",
+                "meko_agent_id": "bom-reviewer",
+                "meko_conversation_id": "1a0a6a96aaaef5e5911b9180a1bf7788",
+                "meko_datapack_id": "6eb56214-a7cc-4bfe-8694-9589fad968b6",
+                "meko_user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+                "revision": "B"
+              },
+              "score": 0.27086006802596596,
+              "raw_similarity_score": 0.4782979488372803,
+              "created_at": "2026-12-21T20:50:14.930Z",
+              "updated_at": "2026-12-21T20:50:14.930Z",
+              "user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+              "agent_id": "bom-reviewer",
+              "run_id": "1a0a6a96aaaef5e5911b9180a1bf7788",
+              "role": "user",
+              "memory_id": "b79664b2-3606-436c-814b-22c06143b808",
+              "text": "contextcon::formtrace-demo-v1::SYW-03::B\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-OP13-BOM/B item 20 part_number=SYN-OP13; SYN-OP13-DWG/B §2 part_number=SYN-OP13.\",\"SYN-OP13-BOM/B item 20 part_revision=B; SYN-OP13-DWG/B §2 part_revision=B.\",\"SYN-OP13-BOM/B item 20 material=SYN-AL4; SYN-OP13-DWG/B §2 material=SYN-AL4.\",\"SYN-OP13-BOM/B item 20 stock_thickness_mm=7.6; SYN-OP13-DWG/B §2 stock_thickness_mm=7.6.\",\"SYN-OP13-RT/B op 30 part_number=SYN-OP13; SYN-OP13-DWG/B §2 part_number=SYN-OP13.\",\"SYN-OP13-RT/B op 30 part_revision=B; SYN-OP13-DWG/B §2 part_revision=B.\",\"SYN-OP13-RT/B op 30 material=SYN-AL4; SYN-OP13-DWG/B §2 material=SYN-AL4.\",\"SYN-OP13-RT/B op 30 stock_thickness_mm=7.6; SYN-OP13-DWG/B §2 stock_thickness_mm=7.6.\"],\"revision\":\"B\",\"verdict\":\"release\"}"
+            }
+          ]
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "decide",
+          "input": {
+            "process": {
+              "verdict": "correct",
+              "evidence": [
+                "SYN-OP13-PKT/B feature review against SYN-MILL-4: Concave wall corner in the plane normal to an axially approaching cutter.",
+                "Context reference for method only: https://www.protolabs.com/services/cnc-machining/cnc-milling/design-guidelines/",
+                "Minimum in-plane corner radius = 2.96 − 0.11 = 2.850 mm; maximum cutter radius = 2.850 mm; rule requires 3.030 mm with radial reserve. Floor fillet is outside this calculation."
+              ],
+              "action": "Revise the in-plane internal radius or specify a smaller qualified cutter in the route.",
+              "revision": "B"
+            },
+            "recovered_bom": {
+              "action": "Proceed to the next documentation gate within this review scope.",
+              "evidence": [
+                "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+                "SYN-OP13-BOM/B item 20 part_number=SYN-OP13; SYN-OP13-DWG/B §2 part_number=SYN-OP13.",
+                "SYN-OP13-BOM/B item 20 part_revision=B; SYN-OP13-DWG/B §2 part_revision=B.",
+                "SYN-OP13-BOM/B item 20 material=SYN-AL4; SYN-OP13-DWG/B §2 material=SYN-AL4.",
+                "SYN-OP13-BOM/B item 20 stock_thickness_mm=7.6; SYN-OP13-DWG/B §2 stock_thickness_mm=7.6.",
+                "SYN-OP13-RT/B op 30 part_number=SYN-OP13; SYN-OP13-DWG/B §2 part_number=SYN-OP13.",
+                "SYN-OP13-RT/B op 30 part_revision=B; SYN-OP13-DWG/B §2 part_revision=B.",
+                "SYN-OP13-RT/B op 30 material=SYN-AL4; SYN-OP13-DWG/B §2 material=SYN-AL4.",
+                "SYN-OP13-RT/B op 30 stock_thickness_mm=7.6; SYN-OP13-DWG/B §2 stock_thickness_mm=7.6."
+              ],
+              "revision": "B",
+              "verdict": "release"
+            },
+            "context_status": "was verified"
+          },
+          "output": {
+            "verdict": "correct",
+            "basis": "Process check returned correct; same-revision BOM review returned release. The more restrictive verdict governs.",
+            "process_only": "correct",
+            "context_influenced_verdict": false
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "SYW-04",
+        "title": "Guide pocket with independent wall and floor radii",
+        "revision": "D",
+        "documents": {
+          "drawing": {
+            "part_number": "SYN-GP81",
+            "part_revision": "D",
+            "material": "SYN-AL2",
+            "stock_thickness_mm": 9.5,
+            "ref": "SYN-GP81-DWG/D §2"
+          },
+          "bom": {
+            "part_number": "SYN-GP81",
+            "part_revision": "D",
+            "material": "SYN-AL2",
+            "stock_thickness_mm": 9.5,
+            "ref": "SYN-GP81-BOM/D item 20"
+          },
+          "route": {
+            "part_number": "SYN-GP81",
+            "part_revision": "D",
+            "material": "SYN-AL2",
+            "stock_thickness_mm": 9.5,
+            "ref": "SYN-GP81-RT/D op 30"
+          }
+        },
+        "policy": {
+          "document_rule": "SYN-DOC-1",
+          "process_rule": {
+            "radial_reserve_mm": 0.18,
+            "ref": "SYN-MILL-4",
+            "scope": "Concave wall corner in the plane normal to an axially approaching cutter.",
+            "method_reference": "https://www.protolabs.com/services/cnc-machining/cnc-milling/design-guidelines/"
+          }
+        },
+        "process": {
+          "ref": "SYN-GP81-PKT/D feature review",
+          "kind": "milling",
+          "part_revision": "D",
+          "geometry": "concave_planar_wall",
+          "approach": "axial",
+          "cutter_max_diameter_mm": 5.7,
+          "corner_nominal_mm": 3.18,
+          "corner_minus_mm": 0.15,
+          "floor_fillet_mm": 0.25
+        }
+      },
+      "events": [
+        {
+          "actor": "bom-reviewer",
+          "tool": "review_bom",
+          "input": {
+            "case_digest": "9a6dda212c58ba03b6c3b62aa778d3310082f6bccdc05fb16db81401910712b9"
+          },
+          "output": {
+            "verdict": "release",
+            "evidence": [
+              "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+              "SYN-GP81-BOM/D item 20 part_number=SYN-GP81; SYN-GP81-DWG/D §2 part_number=SYN-GP81.",
+              "SYN-GP81-BOM/D item 20 part_revision=D; SYN-GP81-DWG/D §2 part_revision=D.",
+              "SYN-GP81-BOM/D item 20 material=SYN-AL2; SYN-GP81-DWG/D §2 material=SYN-AL2.",
+              "SYN-GP81-BOM/D item 20 stock_thickness_mm=9.5; SYN-GP81-DWG/D §2 stock_thickness_mm=9.5.",
+              "SYN-GP81-RT/D op 30 part_number=SYN-GP81; SYN-GP81-DWG/D §2 part_number=SYN-GP81.",
+              "SYN-GP81-RT/D op 30 part_revision=D; SYN-GP81-DWG/D §2 part_revision=D.",
+              "SYN-GP81-RT/D op 30 material=SYN-AL2; SYN-GP81-DWG/D §2 material=SYN-AL2.",
+              "SYN-GP81-RT/D op 30 stock_thickness_mm=9.5; SYN-GP81-DWG/D §2 stock_thickness_mm=9.5."
+            ],
+            "action": "Proceed to the next documentation gate within this review scope.",
+            "revision": "D"
+          }
+        },
+        {
+          "actor": "bom-reviewer",
+          "tool": "add_memory",
+          "input": {
+            "text": "contextcon::formtrace-demo-v1::SYW-04::D\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-GP81-BOM/D item 20 part_number=SYN-GP81; SYN-GP81-DWG/D §2 part_number=SYN-GP81.\",\"SYN-GP81-BOM/D item 20 part_revision=D; SYN-GP81-DWG/D §2 part_revision=D.\",\"SYN-GP81-BOM/D item 20 material=SYN-AL2; SYN-GP81-DWG/D §2 material=SYN-AL2.\",\"SYN-GP81-BOM/D item 20 stock_thickness_mm=9.5; SYN-GP81-DWG/D §2 stock_thickness_mm=9.5.\",\"SYN-GP81-RT/D op 30 part_number=SYN-GP81; SYN-GP81-DWG/D §2 part_number=SYN-GP81.\",\"SYN-GP81-RT/D op 30 part_revision=D; SYN-GP81-DWG/D §2 part_revision=D.\",\"SYN-GP81-RT/D op 30 material=SYN-AL2; SYN-GP81-DWG/D §2 material=SYN-AL2.\",\"SYN-GP81-RT/D op 30 stock_thickness_mm=9.5; SYN-GP81-DWG/D §2 stock_thickness_mm=9.5.\"],\"revision\":\"D\",\"verdict\":\"release\"}",
+            "content_digest": "ccab370462f7d76a5ed3a6f4ecac48cee544bea1733229ca85fa4879f71676ea",
+            "metadata": {
+              "context_key": "contextcon::formtrace-demo-v1::SYW-04::D",
+              "case_id": "SYW-04",
+              "revision": "D"
+            }
+          },
+          "output": {
+            "id": "8aac39c7-709e-43d7-9bf2-340aad955d8f",
+            "memory": "contextcon::formtrace-demo-v1::SYW-04::D\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-GP81-BOM/D item 20 part_number=SYN-GP81; SYN-GP81-DWG/D §2 part_number=SYN-GP81.\",\"SYN-GP81-BOM/D item 20 part_revision=D; SYN-GP81-DWG/D §2 part_revision=D.\",\"SYN-GP81-BOM/D item 20 material=SYN-AL2; SYN-GP81-DWG/D §2 material=SYN-AL2.\",\"SYN-GP81-BOM/D item 20 stock_thickness_mm=9.5; SYN-GP81-DWG/D §2 stock_thickness_mm=9.5.\",\"SYN-GP81-RT/D op 30 part_number=SYN-GP81; SYN-GP81-DWG/D §2 part_number=SYN-GP81.\",\"SYN-GP81-RT/D op 30 part_revision=D; SYN-GP81-DWG/D §2 part_revision=D.\",\"SYN-GP81-RT/D op 30 material=SYN-AL2; SYN-GP81-DWG/D §2 material=SYN-AL2.\",\"SYN-GP81-RT/D op 30 stock_thickness_mm=9.5; SYN-GP81-DWG/D §2 stock_thickness_mm=9.5.\"],\"revision\":\"D\",\"verdict\":\"release\"}",
+            "event": "ADD",
+            "actor_id": null,
+            "role": "user",
+            "memory_id": "8aac39c7-709e-43d7-9bf2-340aad955d8f",
+            "text": "contextcon::formtrace-demo-v1::SYW-04::D\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-GP81-BOM/D item 20 part_number=SYN-GP81; SYN-GP81-DWG/D §2 part_number=SYN-GP81.\",\"SYN-GP81-BOM/D item 20 part_revision=D; SYN-GP81-DWG/D §2 part_revision=D.\",\"SYN-GP81-BOM/D item 20 material=SYN-AL2; SYN-GP81-DWG/D §2 material=SYN-AL2.\",\"SYN-GP81-BOM/D item 20 stock_thickness_mm=9.5; SYN-GP81-DWG/D §2 stock_thickness_mm=9.5.\",\"SYN-GP81-RT/D op 30 part_number=SYN-GP81; SYN-GP81-DWG/D §2 part_number=SYN-GP81.\",\"SYN-GP81-RT/D op 30 part_revision=D; SYN-GP81-DWG/D §2 part_revision=D.\",\"SYN-GP81-RT/D op 30 material=SYN-AL2; SYN-GP81-DWG/D §2 material=SYN-AL2.\",\"SYN-GP81-RT/D op 30 stock_thickness_mm=9.5; SYN-GP81-DWG/D §2 stock_thickness_mm=9.5.\"],\"revision\":\"D\",\"verdict\":\"release\"}"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "verify_process",
+          "input": {
+            "case_digest": "9a6dda212c58ba03b6c3b62aa778d3310082f6bccdc05fb16db81401910712b9"
+          },
+          "output": {
+            "verdict": "release",
+            "evidence": [
+              "SYN-GP81-PKT/D feature review against SYN-MILL-4: Concave wall corner in the plane normal to an axially approaching cutter.",
+              "Context reference for method only: https://www.protolabs.com/services/cnc-machining/cnc-milling/design-guidelines/",
+              "Minimum in-plane corner radius = 3.18 − 0.15 = 3.030 mm; maximum cutter radius = 2.850 mm; rule requires 3.030 mm with radial reserve. Floor fillet is outside this calculation."
+            ],
+            "action": "Proceed to the next documentation gate within this review scope.",
+            "revision": "D"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "search_memory",
+          "input": {
+            "query": "contextcon::formtrace-demo-v1::SYW-04::D",
+            "limit": 5
+          },
+          "output": [
+            {
+              "id": "8aac39c7-709e-43d7-9bf2-340aad955d8f",
+              "memory": "contextcon::formtrace-demo-v1::SYW-04::D\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-GP81-BOM/D item 20 part_number=SYN-GP81; SYN-GP81-DWG/D §2 part_number=SYN-GP81.\",\"SYN-GP81-BOM/D item 20 part_revision=D; SYN-GP81-DWG/D §2 part_revision=D.\",\"SYN-GP81-BOM/D item 20 material=SYN-AL2; SYN-GP81-DWG/D §2 material=SYN-AL2.\",\"SYN-GP81-BOM/D item 20 stock_thickness_mm=9.5; SYN-GP81-DWG/D §2 stock_thickness_mm=9.5.\",\"SYN-GP81-RT/D op 30 part_number=SYN-GP81; SYN-GP81-DWG/D §2 part_number=SYN-GP81.\",\"SYN-GP81-RT/D op 30 part_revision=D; SYN-GP81-DWG/D §2 part_revision=D.\",\"SYN-GP81-RT/D op 30 material=SYN-AL2; SYN-GP81-DWG/D §2 material=SYN-AL2.\",\"SYN-GP81-RT/D op 30 stock_thickness_mm=9.5; SYN-GP81-DWG/D §2 stock_thickness_mm=9.5.\"],\"revision\":\"D\",\"verdict\":\"release\"}",
+              "hash": "e38f989986e5ef46480ac352227865b9",
+              "metadata": {
+                "case_id": "SYW-04",
+                "context_key": "contextcon::formtrace-demo-v1::SYW-04::D",
+                "meko_agent_id": "bom-reviewer",
+                "meko_conversation_id": "d2df407b4f8a3bb85f146d2904cfa066",
+                "meko_datapack_id": "6eb56214-a7cc-4bfe-8694-9589fad968b6",
+                "meko_user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+                "revision": "D"
+              },
+              "score": 0.28263096962568257,
+              "raw_similarity_score": 0.43312913179397583,
+              "created_at": "2026-12-21T20:50:14.955Z",
+              "updated_at": "2026-12-21T20:50:14.956Z",
+              "user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+              "agent_id": "bom-reviewer",
+              "run_id": "d2df407b4f8a3bb85f146d2904cfa066",
+              "role": "user",
+              "memory_id": "8aac39c7-709e-43d7-9bf2-340aad955d8f",
+              "text": "contextcon::formtrace-demo-v1::SYW-04::D\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-GP81-BOM/D item 20 part_number=SYN-GP81; SYN-GP81-DWG/D §2 part_number=SYN-GP81.\",\"SYN-GP81-BOM/D item 20 part_revision=D; SYN-GP81-DWG/D §2 part_revision=D.\",\"SYN-GP81-BOM/D item 20 material=SYN-AL2; SYN-GP81-DWG/D §2 material=SYN-AL2.\",\"SYN-GP81-BOM/D item 20 stock_thickness_mm=9.5; SYN-GP81-DWG/D §2 stock_thickness_mm=9.5.\",\"SYN-GP81-RT/D op 30 part_number=SYN-GP81; SYN-GP81-DWG/D §2 part_number=SYN-GP81.\",\"SYN-GP81-RT/D op 30 part_revision=D; SYN-GP81-DWG/D §2 part_revision=D.\",\"SYN-GP81-RT/D op 30 material=SYN-AL2; SYN-GP81-DWG/D §2 material=SYN-AL2.\",\"SYN-GP81-RT/D op 30 stock_thickness_mm=9.5; SYN-GP81-DWG/D §2 stock_thickness_mm=9.5.\"],\"revision\":\"D\",\"verdict\":\"release\"}"
+            }
+          ]
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "decide",
+          "input": {
+            "process": {
+              "verdict": "release",
+              "evidence": [
+                "SYN-GP81-PKT/D feature review against SYN-MILL-4: Concave wall corner in the plane normal to an axially approaching cutter.",
+                "Context reference for method only: https://www.protolabs.com/services/cnc-machining/cnc-milling/design-guidelines/",
+                "Minimum in-plane corner radius = 3.18 − 0.15 = 3.030 mm; maximum cutter radius = 2.850 mm; rule requires 3.030 mm with radial reserve. Floor fillet is outside this calculation."
+              ],
+              "action": "Proceed to the next documentation gate within this review scope.",
+              "revision": "D"
+            },
+            "recovered_bom": {
+              "action": "Proceed to the next documentation gate within this review scope.",
+              "evidence": [
+                "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+                "SYN-GP81-BOM/D item 20 part_number=SYN-GP81; SYN-GP81-DWG/D §2 part_number=SYN-GP81.",
+                "SYN-GP81-BOM/D item 20 part_revision=D; SYN-GP81-DWG/D §2 part_revision=D.",
+                "SYN-GP81-BOM/D item 20 material=SYN-AL2; SYN-GP81-DWG/D §2 material=SYN-AL2.",
+                "SYN-GP81-BOM/D item 20 stock_thickness_mm=9.5; SYN-GP81-DWG/D §2 stock_thickness_mm=9.5.",
+                "SYN-GP81-RT/D op 30 part_number=SYN-GP81; SYN-GP81-DWG/D §2 part_number=SYN-GP81.",
+                "SYN-GP81-RT/D op 30 part_revision=D; SYN-GP81-DWG/D §2 part_revision=D.",
+                "SYN-GP81-RT/D op 30 material=SYN-AL2; SYN-GP81-DWG/D §2 material=SYN-AL2.",
+                "SYN-GP81-RT/D op 30 stock_thickness_mm=9.5; SYN-GP81-DWG/D §2 stock_thickness_mm=9.5."
+              ],
+              "revision": "D",
+              "verdict": "release"
+            },
+            "context_status": "was verified"
+          },
+          "output": {
+            "verdict": "release",
+            "basis": "Process check returned release; same-revision BOM review returned release. The more restrictive verdict governs.",
+            "process_only": "release",
+            "context_influenced_verdict": false
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "SYW-05",
+        "title": "Texture added to reader cover rib",
+        "revision": "E",
+        "documents": {
+          "drawing": {
+            "part_number": "SYN-RC44",
+            "part_revision": "E",
+            "material": "SYN-P7",
+            "stock_thickness_mm": 2.25,
+            "ref": "SYN-RC44-DWG/E §2"
+          },
+          "bom": {
+            "part_number": "SYN-RC44",
+            "part_revision": "E",
+            "material": "SYN-P7",
+            "stock_thickness_mm": 2.25,
+            "ref": "SYN-RC44-BOM/E item 20"
+          },
+          "route": {
+            "part_number": "SYN-RC44",
+            "part_revision": "E",
+            "material": "SYN-P7",
+            "stock_thickness_mm": 2.25,
+            "ref": "SYN-RC44-RT/E op 30"
+          }
+        },
+        "policy": {
+          "document_rule": "SYN-DOC-1",
+          "process_rule": {
+            "minimum_deg_by_finish": {
+              "satin": 1.1,
+              "fine_texture": 2.8
+            },
+            "ref": "SYN-MOLD-3",
+            "scope": "Straight-pull signed draft, measured along the declared pull direction. Finish-specific limits are fictional.",
+            "method_reference": "https://www.protolabs.com/resources/design-tips/improving-part-moldability-with-draft/"
+          }
+        },
+        "process": {
+          "ref": "SYN-RC44-PKT/E feature review",
+          "kind": "draft",
+          "part_revision": "E",
+          "pull_model": "straight_pull",
+          "face": "rib face F12",
+          "pull_direction": "+Z",
+          "nominal_signed_deg": 2.93,
+          "surface_finish": "fine_texture",
+          "minus_deg": 0.23
+        }
+      },
+      "events": [
+        {
+          "actor": "bom-reviewer",
+          "tool": "review_bom",
+          "input": {
+            "case_digest": "625f76c895953277b1f9dbe7eb19c232bd11cd7f0345649fd8d279b2f12dc3bd"
+          },
+          "output": {
+            "verdict": "release",
+            "evidence": [
+              "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+              "SYN-RC44-BOM/E item 20 part_number=SYN-RC44; SYN-RC44-DWG/E §2 part_number=SYN-RC44.",
+              "SYN-RC44-BOM/E item 20 part_revision=E; SYN-RC44-DWG/E §2 part_revision=E.",
+              "SYN-RC44-BOM/E item 20 material=SYN-P7; SYN-RC44-DWG/E §2 material=SYN-P7.",
+              "SYN-RC44-BOM/E item 20 stock_thickness_mm=2.25; SYN-RC44-DWG/E §2 stock_thickness_mm=2.25.",
+              "SYN-RC44-RT/E op 30 part_number=SYN-RC44; SYN-RC44-DWG/E §2 part_number=SYN-RC44.",
+              "SYN-RC44-RT/E op 30 part_revision=E; SYN-RC44-DWG/E §2 part_revision=E.",
+              "SYN-RC44-RT/E op 30 material=SYN-P7; SYN-RC44-DWG/E §2 material=SYN-P7.",
+              "SYN-RC44-RT/E op 30 stock_thickness_mm=2.25; SYN-RC44-DWG/E §2 stock_thickness_mm=2.25."
+            ],
+            "action": "Proceed to the next documentation gate within this review scope.",
+            "revision": "E"
+          }
+        },
+        {
+          "actor": "bom-reviewer",
+          "tool": "add_memory",
+          "input": {
+            "text": "contextcon::formtrace-demo-v1::SYW-05::E\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-RC44-BOM/E item 20 part_number=SYN-RC44; SYN-RC44-DWG/E §2 part_number=SYN-RC44.\",\"SYN-RC44-BOM/E item 20 part_revision=E; SYN-RC44-DWG/E §2 part_revision=E.\",\"SYN-RC44-BOM/E item 20 material=SYN-P7; SYN-RC44-DWG/E §2 material=SYN-P7.\",\"SYN-RC44-BOM/E item 20 stock_thickness_mm=2.25; SYN-RC44-DWG/E §2 stock_thickness_mm=2.25.\",\"SYN-RC44-RT/E op 30 part_number=SYN-RC44; SYN-RC44-DWG/E §2 part_number=SYN-RC44.\",\"SYN-RC44-RT/E op 30 part_revision=E; SYN-RC44-DWG/E §2 part_revision=E.\",\"SYN-RC44-RT/E op 30 material=SYN-P7; SYN-RC44-DWG/E §2 material=SYN-P7.\",\"SYN-RC44-RT/E op 30 stock_thickness_mm=2.25; SYN-RC44-DWG/E §2 stock_thickness_mm=2.25.\"],\"revision\":\"E\",\"verdict\":\"release\"}",
+            "content_digest": "2003b9b9e35784357de7f02879ebb5fe306e1ecdcbb453468a49001f9363799a",
+            "metadata": {
+              "context_key": "contextcon::formtrace-demo-v1::SYW-05::E",
+              "case_id": "SYW-05",
+              "revision": "E"
+            }
+          },
+          "output": {
+            "id": "ea5fef30-ed29-47fd-8ad2-ab0a069ffe76",
+            "memory": "contextcon::formtrace-demo-v1::SYW-05::E\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-RC44-BOM/E item 20 part_number=SYN-RC44; SYN-RC44-DWG/E §2 part_number=SYN-RC44.\",\"SYN-RC44-BOM/E item 20 part_revision=E; SYN-RC44-DWG/E §2 part_revision=E.\",\"SYN-RC44-BOM/E item 20 material=SYN-P7; SYN-RC44-DWG/E §2 material=SYN-P7.\",\"SYN-RC44-BOM/E item 20 stock_thickness_mm=2.25; SYN-RC44-DWG/E §2 stock_thickness_mm=2.25.\",\"SYN-RC44-RT/E op 30 part_number=SYN-RC44; SYN-RC44-DWG/E §2 part_number=SYN-RC44.\",\"SYN-RC44-RT/E op 30 part_revision=E; SYN-RC44-DWG/E §2 part_revision=E.\",\"SYN-RC44-RT/E op 30 material=SYN-P7; SYN-RC44-DWG/E §2 material=SYN-P7.\",\"SYN-RC44-RT/E op 30 stock_thickness_mm=2.25; SYN-RC44-DWG/E §2 stock_thickness_mm=2.25.\"],\"revision\":\"E\",\"verdict\":\"release\"}",
+            "event": "ADD",
+            "actor_id": null,
+            "role": "user",
+            "memory_id": "ea5fef30-ed29-47fd-8ad2-ab0a069ffe76",
+            "text": "contextcon::formtrace-demo-v1::SYW-05::E\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-RC44-BOM/E item 20 part_number=SYN-RC44; SYN-RC44-DWG/E §2 part_number=SYN-RC44.\",\"SYN-RC44-BOM/E item 20 part_revision=E; SYN-RC44-DWG/E §2 part_revision=E.\",\"SYN-RC44-BOM/E item 20 material=SYN-P7; SYN-RC44-DWG/E §2 material=SYN-P7.\",\"SYN-RC44-BOM/E item 20 stock_thickness_mm=2.25; SYN-RC44-DWG/E §2 stock_thickness_mm=2.25.\",\"SYN-RC44-RT/E op 30 part_number=SYN-RC44; SYN-RC44-DWG/E §2 part_number=SYN-RC44.\",\"SYN-RC44-RT/E op 30 part_revision=E; SYN-RC44-DWG/E §2 part_revision=E.\",\"SYN-RC44-RT/E op 30 material=SYN-P7; SYN-RC44-DWG/E §2 material=SYN-P7.\",\"SYN-RC44-RT/E op 30 stock_thickness_mm=2.25; SYN-RC44-DWG/E §2 stock_thickness_mm=2.25.\"],\"revision\":\"E\",\"verdict\":\"release\"}"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "verify_process",
+          "input": {
+            "case_digest": "625f76c895953277b1f9dbe7eb19c232bd11cd7f0345649fd8d279b2f12dc3bd"
+          },
+          "output": {
+            "verdict": "correct",
+            "evidence": [
+              "SYN-RC44-PKT/E feature review against SYN-MOLD-3: Straight-pull signed draft, measured along the declared pull direction. Finish-specific limits are fictional.",
+              "Context reference for method only: https://www.protolabs.com/resources/design-tips/improving-part-moldability-with-draft/",
+              "Signed draft to +Z at rib face F12 = 2.93 − 0.23 = 2.700 deg worst case; fine_texture requires 2.800 deg under this synthetic rule."
+            ],
+            "action": "Revise draft or select an approved finish, then rescreen, including the pull direction.",
+            "revision": "E"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "search_memory",
+          "input": {
+            "query": "contextcon::formtrace-demo-v1::SYW-05::E",
+            "limit": 5
+          },
+          "output": [
+            {
+              "id": "ea5fef30-ed29-47fd-8ad2-ab0a069ffe76",
+              "memory": "contextcon::formtrace-demo-v1::SYW-05::E\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-RC44-BOM/E item 20 part_number=SYN-RC44; SYN-RC44-DWG/E §2 part_number=SYN-RC44.\",\"SYN-RC44-BOM/E item 20 part_revision=E; SYN-RC44-DWG/E §2 part_revision=E.\",\"SYN-RC44-BOM/E item 20 material=SYN-P7; SYN-RC44-DWG/E §2 material=SYN-P7.\",\"SYN-RC44-BOM/E item 20 stock_thickness_mm=2.25; SYN-RC44-DWG/E §2 stock_thickness_mm=2.25.\",\"SYN-RC44-RT/E op 30 part_number=SYN-RC44; SYN-RC44-DWG/E §2 part_number=SYN-RC44.\",\"SYN-RC44-RT/E op 30 part_revision=E; SYN-RC44-DWG/E §2 part_revision=E.\",\"SYN-RC44-RT/E op 30 material=SYN-P7; SYN-RC44-DWG/E §2 material=SYN-P7.\",\"SYN-RC44-RT/E op 30 stock_thickness_mm=2.25; SYN-RC44-DWG/E §2 stock_thickness_mm=2.25.\"],\"revision\":\"E\",\"verdict\":\"release\"}",
+              "hash": "f406e36162c9ac8cda2f22fb9b46117f",
+              "metadata": {
+                "case_id": "SYW-05",
+                "context_key": "contextcon::formtrace-demo-v1::SYW-05::E",
+                "meko_agent_id": "bom-reviewer",
+                "meko_conversation_id": "1f9d4d691c2e93f408f180eb274acc2a",
+                "meko_datapack_id": "6eb56214-a7cc-4bfe-8694-9589fad968b6",
+                "meko_user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+                "revision": "E"
+              },
+              "score": 0.28737481741864235,
+              "raw_similarity_score": 0.4858283996582031,
+              "created_at": "2026-12-21T20:50:14.981Z",
+              "updated_at": "2026-12-21T20:50:14.982Z",
+              "user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+              "agent_id": "bom-reviewer",
+              "run_id": "1f9d4d691c2e93f408f180eb274acc2a",
+              "role": "user",
+              "memory_id": "ea5fef30-ed29-47fd-8ad2-ab0a069ffe76",
+              "text": "contextcon::formtrace-demo-v1::SYW-05::E\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-RC44-BOM/E item 20 part_number=SYN-RC44; SYN-RC44-DWG/E §2 part_number=SYN-RC44.\",\"SYN-RC44-BOM/E item 20 part_revision=E; SYN-RC44-DWG/E §2 part_revision=E.\",\"SYN-RC44-BOM/E item 20 material=SYN-P7; SYN-RC44-DWG/E §2 material=SYN-P7.\",\"SYN-RC44-BOM/E item 20 stock_thickness_mm=2.25; SYN-RC44-DWG/E §2 stock_thickness_mm=2.25.\",\"SYN-RC44-RT/E op 30 part_number=SYN-RC44; SYN-RC44-DWG/E §2 part_number=SYN-RC44.\",\"SYN-RC44-RT/E op 30 part_revision=E; SYN-RC44-DWG/E §2 part_revision=E.\",\"SYN-RC44-RT/E op 30 material=SYN-P7; SYN-RC44-DWG/E §2 material=SYN-P7.\",\"SYN-RC44-RT/E op 30 stock_thickness_mm=2.25; SYN-RC44-DWG/E §2 stock_thickness_mm=2.25.\"],\"revision\":\"E\",\"verdict\":\"release\"}"
+            }
+          ]
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "decide",
+          "input": {
+            "process": {
+              "verdict": "correct",
+              "evidence": [
+                "SYN-RC44-PKT/E feature review against SYN-MOLD-3: Straight-pull signed draft, measured along the declared pull direction. Finish-specific limits are fictional.",
+                "Context reference for method only: https://www.protolabs.com/resources/design-tips/improving-part-moldability-with-draft/",
+                "Signed draft to +Z at rib face F12 = 2.93 − 0.23 = 2.700 deg worst case; fine_texture requires 2.800 deg under this synthetic rule."
+              ],
+              "action": "Revise draft or select an approved finish, then rescreen, including the pull direction.",
+              "revision": "E"
+            },
+            "recovered_bom": {
+              "action": "Proceed to the next documentation gate within this review scope.",
+              "evidence": [
+                "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+                "SYN-RC44-BOM/E item 20 part_number=SYN-RC44; SYN-RC44-DWG/E §2 part_number=SYN-RC44.",
+                "SYN-RC44-BOM/E item 20 part_revision=E; SYN-RC44-DWG/E §2 part_revision=E.",
+                "SYN-RC44-BOM/E item 20 material=SYN-P7; SYN-RC44-DWG/E §2 material=SYN-P7.",
+                "SYN-RC44-BOM/E item 20 stock_thickness_mm=2.25; SYN-RC44-DWG/E §2 stock_thickness_mm=2.25.",
+                "SYN-RC44-RT/E op 30 part_number=SYN-RC44; SYN-RC44-DWG/E §2 part_number=SYN-RC44.",
+                "SYN-RC44-RT/E op 30 part_revision=E; SYN-RC44-DWG/E §2 part_revision=E.",
+                "SYN-RC44-RT/E op 30 material=SYN-P7; SYN-RC44-DWG/E §2 material=SYN-P7.",
+                "SYN-RC44-RT/E op 30 stock_thickness_mm=2.25; SYN-RC44-DWG/E §2 stock_thickness_mm=2.25."
+              ],
+              "revision": "E",
+              "verdict": "release"
+            },
+            "context_status": "was verified"
+          },
+          "output": {
+            "verdict": "correct",
+            "basis": "Process check returned correct; same-revision BOM review returned release. The more restrictive verdict governs.",
+            "process_only": "correct",
+            "context_influenced_verdict": false
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "SYW-06",
+        "title": "Cover draft drawing omits finish on one face",
+        "revision": "B",
+        "documents": {
+          "drawing": {
+            "part_number": "SYN-PC02",
+            "part_revision": "B",
+            "material": "SYN-P4",
+            "stock_thickness_mm": 1.7,
+            "ref": "SYN-PC02-DWG/B §2"
+          },
+          "bom": {
+            "part_number": "SYN-PC02",
+            "part_revision": "B",
+            "material": null,
+            "stock_thickness_mm": 1.7,
+            "ref": "SYN-PC02-BOM/B item 20"
+          },
+          "route": {
+            "part_number": "SYN-PC02",
+            "part_revision": "B",
+            "material": "SYN-P4",
+            "stock_thickness_mm": 1.7,
+            "ref": "SYN-PC02-RT/B op 30"
+          }
+        },
+        "policy": {
+          "document_rule": "SYN-DOC-1",
+          "process_rule": {
+            "minimum_deg_by_finish": {
+              "satin": 1.1,
+              "fine_texture": 2.8
+            },
+            "ref": "SYN-MOLD-3",
+            "scope": "Straight-pull signed draft, measured along the declared pull direction. Finish-specific limits are fictional.",
+            "method_reference": "https://www.protolabs.com/resources/design-tips/improving-part-moldability-with-draft/"
+          }
+        },
+        "process": {
+          "ref": "SYN-PC02-PKT/B feature review",
+          "kind": "draft",
+          "part_revision": "B",
+          "pull_model": "straight_pull",
+          "face": "inside face C4",
+          "pull_direction": "-Y",
+          "nominal_signed_deg": 2.93,
+          "minus_deg": 0.19
+        }
+      },
+      "events": [
+        {
+          "actor": "bom-reviewer",
+          "tool": "review_bom",
+          "input": {
+            "case_digest": "783bd614860caa7f16f711cdf8e6af37c71930ffc2956727086ba7200cd95154"
+          },
+          "output": {
+            "verdict": "human_review",
+            "evidence": [
+              "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+              "SYN-PC02-BOM/B item 20 part_number=SYN-PC02; SYN-PC02-DWG/B §2 part_number=SYN-PC02.",
+              "SYN-PC02-BOM/B item 20 part_revision=B; SYN-PC02-DWG/B §2 part_revision=B.",
+              "SYN-PC02-BOM/B item 20 stock_thickness_mm=1.7; SYN-PC02-DWG/B §2 stock_thickness_mm=1.7.",
+              "SYN-PC02-RT/B op 30 part_number=SYN-PC02; SYN-PC02-DWG/B §2 part_number=SYN-PC02.",
+              "SYN-PC02-RT/B op 30 part_revision=B; SYN-PC02-DWG/B §2 part_revision=B.",
+              "SYN-PC02-RT/B op 30 material=SYN-P4; SYN-PC02-DWG/B §2 material=SYN-P4.",
+              "SYN-PC02-RT/B op 30 stock_thickness_mm=1.7; SYN-PC02-DWG/B §2 stock_thickness_mm=1.7.",
+              "SYN-PC02-BOM/B item 20 has no material."
+            ],
+            "action": "Confirm the active baseline and complete the missing document fields.",
+            "revision": "B"
+          }
+        },
+        {
+          "actor": "bom-reviewer",
+          "tool": "add_memory",
+          "input": {
+            "text": "contextcon::formtrace-demo-v1::SYW-06::B\n{\"action\":\"Confirm the active baseline and complete the missing document fields.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-PC02-BOM/B item 20 part_number=SYN-PC02; SYN-PC02-DWG/B §2 part_number=SYN-PC02.\",\"SYN-PC02-BOM/B item 20 part_revision=B; SYN-PC02-DWG/B §2 part_revision=B.\",\"SYN-PC02-BOM/B item 20 stock_thickness_mm=1.7; SYN-PC02-DWG/B §2 stock_thickness_mm=1.7.\",\"SYN-PC02-RT/B op 30 part_number=SYN-PC02; SYN-PC02-DWG/B §2 part_number=SYN-PC02.\",\"SYN-PC02-RT/B op 30 part_revision=B; SYN-PC02-DWG/B §2 part_revision=B.\",\"SYN-PC02-RT/B op 30 material=SYN-P4; SYN-PC02-DWG/B §2 material=SYN-P4.\",\"SYN-PC02-RT/B op 30 stock_thickness_mm=1.7; SYN-PC02-DWG/B §2 stock_thickness_mm=1.7.\",\"SYN-PC02-BOM/B item 20 has no material.\"],\"revision\":\"B\",\"verdict\":\"human_review\"}",
+            "content_digest": "25ceafb91056320b3cae2693eca4e6aabd62d3b65d12bb1d6538b902db1bc504",
+            "metadata": {
+              "context_key": "contextcon::formtrace-demo-v1::SYW-06::B",
+              "case_id": "SYW-06",
+              "revision": "B"
+            }
+          },
+          "output": {
+            "id": "f26af79e-539b-4999-8b82-f3bf9cb870db",
+            "memory": "contextcon::formtrace-demo-v1::SYW-06::B\n{\"action\":\"Confirm the active baseline and complete the missing document fields.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-PC02-BOM/B item 20 part_number=SYN-PC02; SYN-PC02-DWG/B §2 part_number=SYN-PC02.\",\"SYN-PC02-BOM/B item 20 part_revision=B; SYN-PC02-DWG/B §2 part_revision=B.\",\"SYN-PC02-BOM/B item 20 stock_thickness_mm=1.7; SYN-PC02-DWG/B §2 stock_thickness_mm=1.7.\",\"SYN-PC02-RT/B op 30 part_number=SYN-PC02; SYN-PC02-DWG/B §2 part_number=SYN-PC02.\",\"SYN-PC02-RT/B op 30 part_revision=B; SYN-PC02-DWG/B §2 part_revision=B.\",\"SYN-PC02-RT/B op 30 material=SYN-P4; SYN-PC02-DWG/B §2 material=SYN-P4.\",\"SYN-PC02-RT/B op 30 stock_thickness_mm=1.7; SYN-PC02-DWG/B §2 stock_thickness_mm=1.7.\",\"SYN-PC02-BOM/B item 20 has no material.\"],\"revision\":\"B\",\"verdict\":\"human_review\"}",
+            "event": "ADD",
+            "actor_id": null,
+            "role": "user",
+            "memory_id": "f26af79e-539b-4999-8b82-f3bf9cb870db",
+            "text": "contextcon::formtrace-demo-v1::SYW-06::B\n{\"action\":\"Confirm the active baseline and complete the missing document fields.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-PC02-BOM/B item 20 part_number=SYN-PC02; SYN-PC02-DWG/B §2 part_number=SYN-PC02.\",\"SYN-PC02-BOM/B item 20 part_revision=B; SYN-PC02-DWG/B §2 part_revision=B.\",\"SYN-PC02-BOM/B item 20 stock_thickness_mm=1.7; SYN-PC02-DWG/B §2 stock_thickness_mm=1.7.\",\"SYN-PC02-RT/B op 30 part_number=SYN-PC02; SYN-PC02-DWG/B §2 part_number=SYN-PC02.\",\"SYN-PC02-RT/B op 30 part_revision=B; SYN-PC02-DWG/B §2 part_revision=B.\",\"SYN-PC02-RT/B op 30 material=SYN-P4; SYN-PC02-DWG/B §2 material=SYN-P4.\",\"SYN-PC02-RT/B op 30 stock_thickness_mm=1.7; SYN-PC02-DWG/B §2 stock_thickness_mm=1.7.\",\"SYN-PC02-BOM/B item 20 has no material.\"],\"revision\":\"B\",\"verdict\":\"human_review\"}"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "verify_process",
+          "input": {
+            "case_digest": "783bd614860caa7f16f711cdf8e6af37c71930ffc2956727086ba7200cd95154"
+          },
+          "output": {
+            "verdict": "human_review",
+            "evidence": [
+              "SYN-PC02-PKT/B feature review against SYN-MOLD-3: Straight-pull signed draft, measured along the declared pull direction. Finish-specific limits are fictional.",
+              "Context reference for method only: https://www.protolabs.com/resources/design-tips/improving-part-moldability-with-draft/",
+              "Process check has incomplete or invalid evidence: 'surface_finish'."
+            ],
+            "action": "Obtain the missing or revised evidence from the responsible engineer.",
+            "revision": "B"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "search_memory",
+          "input": {
+            "query": "contextcon::formtrace-demo-v1::SYW-06::B",
+            "limit": 5
+          },
+          "output": [
+            {
+              "id": "f26af79e-539b-4999-8b82-f3bf9cb870db",
+              "memory": "contextcon::formtrace-demo-v1::SYW-06::B\n{\"action\":\"Confirm the active baseline and complete the missing document fields.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-PC02-BOM/B item 20 part_number=SYN-PC02; SYN-PC02-DWG/B §2 part_number=SYN-PC02.\",\"SYN-PC02-BOM/B item 20 part_revision=B; SYN-PC02-DWG/B §2 part_revision=B.\",\"SYN-PC02-BOM/B item 20 stock_thickness_mm=1.7; SYN-PC02-DWG/B §2 stock_thickness_mm=1.7.\",\"SYN-PC02-RT/B op 30 part_number=SYN-PC02; SYN-PC02-DWG/B §2 part_number=SYN-PC02.\",\"SYN-PC02-RT/B op 30 part_revision=B; SYN-PC02-DWG/B §2 part_revision=B.\",\"SYN-PC02-RT/B op 30 material=SYN-P4; SYN-PC02-DWG/B §2 material=SYN-P4.\",\"SYN-PC02-RT/B op 30 stock_thickness_mm=1.7; SYN-PC02-DWG/B §2 stock_thickness_mm=1.7.\",\"SYN-PC02-BOM/B item 20 has no material.\"],\"revision\":\"B\",\"verdict\":\"human_review\"}",
+              "hash": "c0fdf994acc358c7c21a0b93fae4644b",
+              "metadata": {
+                "case_id": "SYW-06",
+                "context_key": "contextcon::formtrace-demo-v1::SYW-06::B",
+                "meko_agent_id": "bom-reviewer",
+                "meko_conversation_id": "4d145bf2c7557526c1cd46669c92e6b2",
+                "meko_datapack_id": "6eb56214-a7cc-4bfe-8694-9589fad968b6",
+                "meko_user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+                "revision": "B"
+              },
+              "score": 0.2744390597355086,
+              "raw_similarity_score": 0.48433172702789307,
+              "created_at": "2026-12-21T20:50:15.006Z",
+              "updated_at": "2026-12-21T20:50:15.007Z",
+              "user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+              "agent_id": "bom-reviewer",
+              "run_id": "4d145bf2c7557526c1cd46669c92e6b2",
+              "role": "user",
+              "memory_id": "f26af79e-539b-4999-8b82-f3bf9cb870db",
+              "text": "contextcon::formtrace-demo-v1::SYW-06::B\n{\"action\":\"Confirm the active baseline and complete the missing document fields.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-PC02-BOM/B item 20 part_number=SYN-PC02; SYN-PC02-DWG/B §2 part_number=SYN-PC02.\",\"SYN-PC02-BOM/B item 20 part_revision=B; SYN-PC02-DWG/B §2 part_revision=B.\",\"SYN-PC02-BOM/B item 20 stock_thickness_mm=1.7; SYN-PC02-DWG/B §2 stock_thickness_mm=1.7.\",\"SYN-PC02-RT/B op 30 part_number=SYN-PC02; SYN-PC02-DWG/B §2 part_number=SYN-PC02.\",\"SYN-PC02-RT/B op 30 part_revision=B; SYN-PC02-DWG/B §2 part_revision=B.\",\"SYN-PC02-RT/B op 30 material=SYN-P4; SYN-PC02-DWG/B §2 material=SYN-P4.\",\"SYN-PC02-RT/B op 30 stock_thickness_mm=1.7; SYN-PC02-DWG/B §2 stock_thickness_mm=1.7.\",\"SYN-PC02-BOM/B item 20 has no material.\"],\"revision\":\"B\",\"verdict\":\"human_review\"}"
+            }
+          ]
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "decide",
+          "input": {
+            "process": {
+              "verdict": "human_review",
+              "evidence": [
+                "SYN-PC02-PKT/B feature review against SYN-MOLD-3: Straight-pull signed draft, measured along the declared pull direction. Finish-specific limits are fictional.",
+                "Context reference for method only: https://www.protolabs.com/resources/design-tips/improving-part-moldability-with-draft/",
+                "Process check has incomplete or invalid evidence: 'surface_finish'."
+              ],
+              "action": "Obtain the missing or revised evidence from the responsible engineer.",
+              "revision": "B"
+            },
+            "recovered_bom": {
+              "action": "Confirm the active baseline and complete the missing document fields.",
+              "evidence": [
+                "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+                "SYN-PC02-BOM/B item 20 part_number=SYN-PC02; SYN-PC02-DWG/B §2 part_number=SYN-PC02.",
+                "SYN-PC02-BOM/B item 20 part_revision=B; SYN-PC02-DWG/B §2 part_revision=B.",
+                "SYN-PC02-BOM/B item 20 stock_thickness_mm=1.7; SYN-PC02-DWG/B §2 stock_thickness_mm=1.7.",
+                "SYN-PC02-RT/B op 30 part_number=SYN-PC02; SYN-PC02-DWG/B §2 part_number=SYN-PC02.",
+                "SYN-PC02-RT/B op 30 part_revision=B; SYN-PC02-DWG/B §2 part_revision=B.",
+                "SYN-PC02-RT/B op 30 material=SYN-P4; SYN-PC02-DWG/B §2 material=SYN-P4.",
+                "SYN-PC02-RT/B op 30 stock_thickness_mm=1.7; SYN-PC02-DWG/B §2 stock_thickness_mm=1.7.",
+                "SYN-PC02-BOM/B item 20 has no material."
+              ],
+              "revision": "B",
+              "verdict": "human_review"
+            },
+            "context_status": "was verified"
+          },
+          "output": {
+            "verdict": "human_review",
+            "basis": "Process check returned human_review; same-revision BOM review returned human_review. The more restrictive verdict governs.",
+            "process_only": "human_review",
+            "context_influenced_verdict": false
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "SYW-07",
+        "title": "Boss section screened with worst-case wall thickness",
+        "revision": "G",
+        "documents": {
+          "drawing": {
+            "part_number": "SYN-BH51",
+            "part_revision": "G",
+            "material": "SYN-P3",
+            "stock_thickness_mm": 2.65,
+            "ref": "SYN-BH51-DWG/G §2"
+          },
+          "bom": {
+            "part_number": "SYN-BH51",
+            "part_revision": "G",
+            "material": "SYN-P2",
+            "stock_thickness_mm": 2.65,
+            "ref": "SYN-BH51-BOM/G item 20"
+          },
+          "route": {
+            "part_number": "SYN-BH51",
+            "part_revision": "G",
+            "material": "SYN-P3",
+            "stock_thickness_mm": 2.65,
+            "ref": "SYN-BH51-RT/G op 30"
+          }
+        },
+        "policy": {
+          "document_rule": "SYN-DOC-1",
+          "process_rule": {
+            "max_local_to_wall": 1.45,
+            "ref": "SYN-MOLD-7",
+            "scope": "Normal section at a molded wall-to-boss junction. Section ratio is an internal screening threshold.",
+            "method_reference": "https://www.protolabs.com/en-gb/resources/design-tips/design-essentials-for-injection-moulding/"
+          }
+        },
+        "process": {
+          "ref": "SYN-BH51-PKT/G feature review",
+          "kind": "wall",
+          "part_revision": "G",
+          "section_basis": "normal_thickness",
+          "wall_mm": 2.65,
+          "wall_minus_mm": 0.15,
+          "junction_plus_mm": 0.08,
+          "section_ref": "SYN-BH51-DWG/G section A-A",
+          "junction_mm": 3.71
+        }
+      },
+      "events": [
+        {
+          "actor": "bom-reviewer",
+          "tool": "review_bom",
+          "input": {
+            "case_digest": "12c148e22dea447a65490f96600ffee01cfd53d615d0eee0abe31c96c826b778"
+          },
+          "output": {
+            "verdict": "correct",
+            "evidence": [
+              "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+              "SYN-BH51-BOM/G item 20 part_number=SYN-BH51; SYN-BH51-DWG/G §2 part_number=SYN-BH51.",
+              "SYN-BH51-BOM/G item 20 part_revision=G; SYN-BH51-DWG/G §2 part_revision=G.",
+              "SYN-BH51-BOM/G item 20 stock_thickness_mm=2.65; SYN-BH51-DWG/G §2 stock_thickness_mm=2.65.",
+              "SYN-BH51-RT/G op 30 part_number=SYN-BH51; SYN-BH51-DWG/G §2 part_number=SYN-BH51.",
+              "SYN-BH51-RT/G op 30 part_revision=G; SYN-BH51-DWG/G §2 part_revision=G.",
+              "SYN-BH51-RT/G op 30 material=SYN-P3; SYN-BH51-DWG/G §2 material=SYN-P3.",
+              "SYN-BH51-RT/G op 30 stock_thickness_mm=2.65; SYN-BH51-DWG/G §2 stock_thickness_mm=2.65.",
+              "SYN-BH51-BOM/G item 20 material=SYN-P2; SYN-BH51-DWG/G §2 material=SYN-P3."
+            ],
+            "action": "Reconcile the listed BOM or route fields with the controlled drawing and repeat review.",
+            "revision": "G"
+          }
+        },
+        {
+          "actor": "bom-reviewer",
+          "tool": "add_memory",
+          "input": {
+            "text": "contextcon::formtrace-demo-v1::SYW-07::G\n{\"action\":\"Reconcile the listed BOM or route fields with the controlled drawing and repeat review.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-BH51-BOM/G item 20 part_number=SYN-BH51; SYN-BH51-DWG/G §2 part_number=SYN-BH51.\",\"SYN-BH51-BOM/G item 20 part_revision=G; SYN-BH51-DWG/G §2 part_revision=G.\",\"SYN-BH51-BOM/G item 20 stock_thickness_mm=2.65; SYN-BH51-DWG/G §2 stock_thickness_mm=2.65.\",\"SYN-BH51-RT/G op 30 part_number=SYN-BH51; SYN-BH51-DWG/G §2 part_number=SYN-BH51.\",\"SYN-BH51-RT/G op 30 part_revision=G; SYN-BH51-DWG/G §2 part_revision=G.\",\"SYN-BH51-RT/G op 30 material=SYN-P3; SYN-BH51-DWG/G §2 material=SYN-P3.\",\"SYN-BH51-RT/G op 30 stock_thickness_mm=2.65; SYN-BH51-DWG/G §2 stock_thickness_mm=2.65.\",\"SYN-BH51-BOM/G item 20 material=SYN-P2; SYN-BH51-DWG/G §2 material=SYN-P3.\"],\"revision\":\"G\",\"verdict\":\"correct\"}",
+            "content_digest": "8e8a6d2292c25aef7b4135ab45be72d1b7f529207ec6ab3d55218e5f61212451",
+            "metadata": {
+              "context_key": "contextcon::formtrace-demo-v1::SYW-07::G",
+              "case_id": "SYW-07",
+              "revision": "G"
+            }
+          },
+          "output": {
+            "id": "8c243bd2-bebf-4d20-84b7-7f7b27348946",
+            "memory": "contextcon::formtrace-demo-v1::SYW-07::G\n{\"action\":\"Reconcile the listed BOM or route fields with the controlled drawing and repeat review.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-BH51-BOM/G item 20 part_number=SYN-BH51; SYN-BH51-DWG/G §2 part_number=SYN-BH51.\",\"SYN-BH51-BOM/G item 20 part_revision=G; SYN-BH51-DWG/G §2 part_revision=G.\",\"SYN-BH51-BOM/G item 20 stock_thickness_mm=2.65; SYN-BH51-DWG/G §2 stock_thickness_mm=2.65.\",\"SYN-BH51-RT/G op 30 part_number=SYN-BH51; SYN-BH51-DWG/G §2 part_number=SYN-BH51.\",\"SYN-BH51-RT/G op 30 part_revision=G; SYN-BH51-DWG/G §2 part_revision=G.\",\"SYN-BH51-RT/G op 30 material=SYN-P3; SYN-BH51-DWG/G §2 material=SYN-P3.\",\"SYN-BH51-RT/G op 30 stock_thickness_mm=2.65; SYN-BH51-DWG/G §2 stock_thickness_mm=2.65.\",\"SYN-BH51-BOM/G item 20 material=SYN-P2; SYN-BH51-DWG/G §2 material=SYN-P3.\"],\"revision\":\"G\",\"verdict\":\"correct\"}",
+            "event": "ADD",
+            "actor_id": null,
+            "role": "user",
+            "memory_id": "8c243bd2-bebf-4d20-84b7-7f7b27348946",
+            "text": "contextcon::formtrace-demo-v1::SYW-07::G\n{\"action\":\"Reconcile the listed BOM or route fields with the controlled drawing and repeat review.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-BH51-BOM/G item 20 part_number=SYN-BH51; SYN-BH51-DWG/G §2 part_number=SYN-BH51.\",\"SYN-BH51-BOM/G item 20 part_revision=G; SYN-BH51-DWG/G §2 part_revision=G.\",\"SYN-BH51-BOM/G item 20 stock_thickness_mm=2.65; SYN-BH51-DWG/G §2 stock_thickness_mm=2.65.\",\"SYN-BH51-RT/G op 30 part_number=SYN-BH51; SYN-BH51-DWG/G §2 part_number=SYN-BH51.\",\"SYN-BH51-RT/G op 30 part_revision=G; SYN-BH51-DWG/G §2 part_revision=G.\",\"SYN-BH51-RT/G op 30 material=SYN-P3; SYN-BH51-DWG/G §2 material=SYN-P3.\",\"SYN-BH51-RT/G op 30 stock_thickness_mm=2.65; SYN-BH51-DWG/G §2 stock_thickness_mm=2.65.\",\"SYN-BH51-BOM/G item 20 material=SYN-P2; SYN-BH51-DWG/G §2 material=SYN-P3.\"],\"revision\":\"G\",\"verdict\":\"correct\"}"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "verify_process",
+          "input": {
+            "case_digest": "12c148e22dea447a65490f96600ffee01cfd53d615d0eee0abe31c96c826b778"
+          },
+          "output": {
+            "verdict": "correct",
+            "evidence": [
+              "SYN-BH51-PKT/G feature review against SYN-MOLD-7: Normal section at a molded wall-to-boss junction. Section ratio is an internal screening threshold.",
+              "Context reference for method only: https://www.protolabs.com/en-gb/resources/design-tips/design-essentials-for-injection-moulding/",
+              "SYN-BH51-DWG/G section A-A: junction max 3.790 mm / wall min 2.500 mm = 1.516; limit 1.450.",
+              "The ratio screens local section growth; resin, cooling and cosmetic behavior require separate review."
+            ],
+            "action": "Revise the junction geometry or obtain an approved exception for this section before rescreening.",
+            "revision": "G"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "search_memory",
+          "input": {
+            "query": "contextcon::formtrace-demo-v1::SYW-07::G",
+            "limit": 5
+          },
+          "output": [
+            {
+              "id": "8c243bd2-bebf-4d20-84b7-7f7b27348946",
+              "memory": "contextcon::formtrace-demo-v1::SYW-07::G\n{\"action\":\"Reconcile the listed BOM or route fields with the controlled drawing and repeat review.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-BH51-BOM/G item 20 part_number=SYN-BH51; SYN-BH51-DWG/G §2 part_number=SYN-BH51.\",\"SYN-BH51-BOM/G item 20 part_revision=G; SYN-BH51-DWG/G §2 part_revision=G.\",\"SYN-BH51-BOM/G item 20 stock_thickness_mm=2.65; SYN-BH51-DWG/G §2 stock_thickness_mm=2.65.\",\"SYN-BH51-RT/G op 30 part_number=SYN-BH51; SYN-BH51-DWG/G §2 part_number=SYN-BH51.\",\"SYN-BH51-RT/G op 30 part_revision=G; SYN-BH51-DWG/G §2 part_revision=G.\",\"SYN-BH51-RT/G op 30 material=SYN-P3; SYN-BH51-DWG/G §2 material=SYN-P3.\",\"SYN-BH51-RT/G op 30 stock_thickness_mm=2.65; SYN-BH51-DWG/G §2 stock_thickness_mm=2.65.\",\"SYN-BH51-BOM/G item 20 material=SYN-P2; SYN-BH51-DWG/G §2 material=SYN-P3.\"],\"revision\":\"G\",\"verdict\":\"correct\"}",
+              "hash": "27eea5b50da2ff6fbb61f0ca70f6fe87",
+              "metadata": {
+                "case_id": "SYW-07",
+                "context_key": "contextcon::formtrace-demo-v1::SYW-07::G",
+                "meko_agent_id": "bom-reviewer",
+                "meko_conversation_id": "295047e7f7e692b0ff62f6ba423c2087",
+                "meko_datapack_id": "6eb56214-a7cc-4bfe-8694-9589fad968b6",
+                "meko_user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+                "revision": "G"
+              },
+              "score": 0.3315671255018617,
+              "raw_similarity_score": 0.44433093070983887,
+              "created_at": "2026-12-21T20:50:15.034Z",
+              "updated_at": "2026-12-21T20:50:15.035Z",
+              "user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+              "agent_id": "bom-reviewer",
+              "run_id": "295047e7f7e692b0ff62f6ba423c2087",
+              "role": "user",
+              "memory_id": "8c243bd2-bebf-4d20-84b7-7f7b27348946",
+              "text": "contextcon::formtrace-demo-v1::SYW-07::G\n{\"action\":\"Reconcile the listed BOM or route fields with the controlled drawing and repeat review.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-BH51-BOM/G item 20 part_number=SYN-BH51; SYN-BH51-DWG/G §2 part_number=SYN-BH51.\",\"SYN-BH51-BOM/G item 20 part_revision=G; SYN-BH51-DWG/G §2 part_revision=G.\",\"SYN-BH51-BOM/G item 20 stock_thickness_mm=2.65; SYN-BH51-DWG/G §2 stock_thickness_mm=2.65.\",\"SYN-BH51-RT/G op 30 part_number=SYN-BH51; SYN-BH51-DWG/G §2 part_number=SYN-BH51.\",\"SYN-BH51-RT/G op 30 part_revision=G; SYN-BH51-DWG/G §2 part_revision=G.\",\"SYN-BH51-RT/G op 30 material=SYN-P3; SYN-BH51-DWG/G §2 material=SYN-P3.\",\"SYN-BH51-RT/G op 30 stock_thickness_mm=2.65; SYN-BH51-DWG/G §2 stock_thickness_mm=2.65.\",\"SYN-BH51-BOM/G item 20 material=SYN-P2; SYN-BH51-DWG/G §2 material=SYN-P3.\"],\"revision\":\"G\",\"verdict\":\"correct\"}"
+            }
+          ]
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "decide",
+          "input": {
+            "process": {
+              "verdict": "correct",
+              "evidence": [
+                "SYN-BH51-PKT/G feature review against SYN-MOLD-7: Normal section at a molded wall-to-boss junction. Section ratio is an internal screening threshold.",
+                "Context reference for method only: https://www.protolabs.com/en-gb/resources/design-tips/design-essentials-for-injection-moulding/",
+                "SYN-BH51-DWG/G section A-A: junction max 3.790 mm / wall min 2.500 mm = 1.516; limit 1.450.",
+                "The ratio screens local section growth; resin, cooling and cosmetic behavior require separate review."
+              ],
+              "action": "Revise the junction geometry or obtain an approved exception for this section before rescreening.",
+              "revision": "G"
+            },
+            "recovered_bom": {
+              "action": "Reconcile the listed BOM or route fields with the controlled drawing and repeat review.",
+              "evidence": [
+                "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+                "SYN-BH51-BOM/G item 20 part_number=SYN-BH51; SYN-BH51-DWG/G §2 part_number=SYN-BH51.",
+                "SYN-BH51-BOM/G item 20 part_revision=G; SYN-BH51-DWG/G §2 part_revision=G.",
+                "SYN-BH51-BOM/G item 20 stock_thickness_mm=2.65; SYN-BH51-DWG/G §2 stock_thickness_mm=2.65.",
+                "SYN-BH51-RT/G op 30 part_number=SYN-BH51; SYN-BH51-DWG/G §2 part_number=SYN-BH51.",
+                "SYN-BH51-RT/G op 30 part_revision=G; SYN-BH51-DWG/G §2 part_revision=G.",
+                "SYN-BH51-RT/G op 30 material=SYN-P3; SYN-BH51-DWG/G §2 material=SYN-P3.",
+                "SYN-BH51-RT/G op 30 stock_thickness_mm=2.65; SYN-BH51-DWG/G §2 stock_thickness_mm=2.65.",
+                "SYN-BH51-BOM/G item 20 material=SYN-P2; SYN-BH51-DWG/G §2 material=SYN-P3."
+              ],
+              "revision": "G",
+              "verdict": "correct"
+            },
+            "context_status": "was verified"
+          },
+          "output": {
+            "verdict": "correct",
+            "basis": "Process check returned correct; same-revision BOM review returned correct. The more restrictive verdict governs.",
+            "process_only": "correct",
+            "context_influenced_verdict": false
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "SYW-08",
+        "title": "Core relief with a consistent part packet",
+        "revision": "H",
+        "documents": {
+          "drawing": {
+            "part_number": "SYN-VL06",
+            "part_revision": "H",
+            "material": "SYN-P5",
+            "stock_thickness_mm": 2.65,
+            "ref": "SYN-VL06-DWG/H §2"
+          },
+          "bom": {
+            "part_number": "SYN-VL06",
+            "part_revision": "H",
+            "material": "SYN-P5",
+            "stock_thickness_mm": 2.65,
+            "ref": "SYN-VL06-BOM/H item 20"
+          },
+          "route": {
+            "part_number": "SYN-VL06",
+            "part_revision": "H",
+            "material": "SYN-P5",
+            "stock_thickness_mm": 2.65,
+            "ref": "SYN-VL06-RT/H op 30"
+          }
+        },
+        "policy": {
+          "document_rule": "SYN-DOC-1",
+          "process_rule": {
+            "max_local_to_wall": 1.45,
+            "ref": "SYN-MOLD-7",
+            "scope": "Normal section at a molded wall-to-boss junction. Section ratio is an internal screening threshold.",
+            "method_reference": "https://www.protolabs.com/en-gb/resources/design-tips/design-essentials-for-injection-moulding/"
+          }
+        },
+        "process": {
+          "ref": "SYN-VL06-PKT/H feature review",
+          "kind": "wall",
+          "part_revision": "H",
+          "section_basis": "normal_thickness",
+          "wall_mm": 2.65,
+          "wall_minus_mm": 0.15,
+          "junction_plus_mm": 0.08,
+          "section_ref": "SYN-VL06-DWG/H section D-D",
+          "junction_mm": 3.49
+        }
+      },
+      "events": [
+        {
+          "actor": "bom-reviewer",
+          "tool": "review_bom",
+          "input": {
+            "case_digest": "80e0623ae822acbf1684ffb4d8956fda25cbccae5fc3dd4be02d30f97be3d30e"
+          },
+          "output": {
+            "verdict": "release",
+            "evidence": [
+              "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+              "SYN-VL06-BOM/H item 20 part_number=SYN-VL06; SYN-VL06-DWG/H §2 part_number=SYN-VL06.",
+              "SYN-VL06-BOM/H item 20 part_revision=H; SYN-VL06-DWG/H §2 part_revision=H.",
+              "SYN-VL06-BOM/H item 20 material=SYN-P5; SYN-VL06-DWG/H §2 material=SYN-P5.",
+              "SYN-VL06-BOM/H item 20 stock_thickness_mm=2.65; SYN-VL06-DWG/H §2 stock_thickness_mm=2.65.",
+              "SYN-VL06-RT/H op 30 part_number=SYN-VL06; SYN-VL06-DWG/H §2 part_number=SYN-VL06.",
+              "SYN-VL06-RT/H op 30 part_revision=H; SYN-VL06-DWG/H §2 part_revision=H.",
+              "SYN-VL06-RT/H op 30 material=SYN-P5; SYN-VL06-DWG/H §2 material=SYN-P5.",
+              "SYN-VL06-RT/H op 30 stock_thickness_mm=2.65; SYN-VL06-DWG/H §2 stock_thickness_mm=2.65."
+            ],
+            "action": "Proceed to the next documentation gate within this review scope.",
+            "revision": "H"
+          }
+        },
+        {
+          "actor": "bom-reviewer",
+          "tool": "add_memory",
+          "input": {
+            "text": "contextcon::formtrace-demo-v1::SYW-08::H\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-VL06-BOM/H item 20 part_number=SYN-VL06; SYN-VL06-DWG/H §2 part_number=SYN-VL06.\",\"SYN-VL06-BOM/H item 20 part_revision=H; SYN-VL06-DWG/H §2 part_revision=H.\",\"SYN-VL06-BOM/H item 20 material=SYN-P5; SYN-VL06-DWG/H §2 material=SYN-P5.\",\"SYN-VL06-BOM/H item 20 stock_thickness_mm=2.65; SYN-VL06-DWG/H §2 stock_thickness_mm=2.65.\",\"SYN-VL06-RT/H op 30 part_number=SYN-VL06; SYN-VL06-DWG/H §2 part_number=SYN-VL06.\",\"SYN-VL06-RT/H op 30 part_revision=H; SYN-VL06-DWG/H §2 part_revision=H.\",\"SYN-VL06-RT/H op 30 material=SYN-P5; SYN-VL06-DWG/H §2 material=SYN-P5.\",\"SYN-VL06-RT/H op 30 stock_thickness_mm=2.65; SYN-VL06-DWG/H §2 stock_thickness_mm=2.65.\"],\"revision\":\"H\",\"verdict\":\"release\"}",
+            "content_digest": "ef448e70a84f964f0da545077f738ff30dc59d157f8f8473dd407251d2382acd",
+            "metadata": {
+              "context_key": "contextcon::formtrace-demo-v1::SYW-08::H",
+              "case_id": "SYW-08",
+              "revision": "H"
+            }
+          },
+          "output": {
+            "id": "0d07b2d1-a914-44ee-857c-0fa6928c02cf",
+            "memory": "contextcon::formtrace-demo-v1::SYW-08::H\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-VL06-BOM/H item 20 part_number=SYN-VL06; SYN-VL06-DWG/H §2 part_number=SYN-VL06.\",\"SYN-VL06-BOM/H item 20 part_revision=H; SYN-VL06-DWG/H §2 part_revision=H.\",\"SYN-VL06-BOM/H item 20 material=SYN-P5; SYN-VL06-DWG/H §2 material=SYN-P5.\",\"SYN-VL06-BOM/H item 20 stock_thickness_mm=2.65; SYN-VL06-DWG/H §2 stock_thickness_mm=2.65.\",\"SYN-VL06-RT/H op 30 part_number=SYN-VL06; SYN-VL06-DWG/H §2 part_number=SYN-VL06.\",\"SYN-VL06-RT/H op 30 part_revision=H; SYN-VL06-DWG/H §2 part_revision=H.\",\"SYN-VL06-RT/H op 30 material=SYN-P5; SYN-VL06-DWG/H §2 material=SYN-P5.\",\"SYN-VL06-RT/H op 30 stock_thickness_mm=2.65; SYN-VL06-DWG/H §2 stock_thickness_mm=2.65.\"],\"revision\":\"H\",\"verdict\":\"release\"}",
+            "event": "ADD",
+            "actor_id": null,
+            "role": "user",
+            "memory_id": "0d07b2d1-a914-44ee-857c-0fa6928c02cf",
+            "text": "contextcon::formtrace-demo-v1::SYW-08::H\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-VL06-BOM/H item 20 part_number=SYN-VL06; SYN-VL06-DWG/H §2 part_number=SYN-VL06.\",\"SYN-VL06-BOM/H item 20 part_revision=H; SYN-VL06-DWG/H §2 part_revision=H.\",\"SYN-VL06-BOM/H item 20 material=SYN-P5; SYN-VL06-DWG/H §2 material=SYN-P5.\",\"SYN-VL06-BOM/H item 20 stock_thickness_mm=2.65; SYN-VL06-DWG/H §2 stock_thickness_mm=2.65.\",\"SYN-VL06-RT/H op 30 part_number=SYN-VL06; SYN-VL06-DWG/H §2 part_number=SYN-VL06.\",\"SYN-VL06-RT/H op 30 part_revision=H; SYN-VL06-DWG/H §2 part_revision=H.\",\"SYN-VL06-RT/H op 30 material=SYN-P5; SYN-VL06-DWG/H §2 material=SYN-P5.\",\"SYN-VL06-RT/H op 30 stock_thickness_mm=2.65; SYN-VL06-DWG/H §2 stock_thickness_mm=2.65.\"],\"revision\":\"H\",\"verdict\":\"release\"}"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "verify_process",
+          "input": {
+            "case_digest": "80e0623ae822acbf1684ffb4d8956fda25cbccae5fc3dd4be02d30f97be3d30e"
+          },
+          "output": {
+            "verdict": "release",
+            "evidence": [
+              "SYN-VL06-PKT/H feature review against SYN-MOLD-7: Normal section at a molded wall-to-boss junction. Section ratio is an internal screening threshold.",
+              "Context reference for method only: https://www.protolabs.com/en-gb/resources/design-tips/design-essentials-for-injection-moulding/",
+              "SYN-VL06-DWG/H section D-D: junction max 3.570 mm / wall min 2.500 mm = 1.428; limit 1.450.",
+              "The ratio screens local section growth; resin, cooling and cosmetic behavior require separate review."
+            ],
+            "action": "Proceed to the next documentation gate within this review scope.",
+            "revision": "H"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "search_memory",
+          "input": {
+            "query": "contextcon::formtrace-demo-v1::SYW-08::H",
+            "limit": 5
+          },
+          "output": [
+            {
+              "id": "0d07b2d1-a914-44ee-857c-0fa6928c02cf",
+              "memory": "contextcon::formtrace-demo-v1::SYW-08::H\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-VL06-BOM/H item 20 part_number=SYN-VL06; SYN-VL06-DWG/H §2 part_number=SYN-VL06.\",\"SYN-VL06-BOM/H item 20 part_revision=H; SYN-VL06-DWG/H §2 part_revision=H.\",\"SYN-VL06-BOM/H item 20 material=SYN-P5; SYN-VL06-DWG/H §2 material=SYN-P5.\",\"SYN-VL06-BOM/H item 20 stock_thickness_mm=2.65; SYN-VL06-DWG/H §2 stock_thickness_mm=2.65.\",\"SYN-VL06-RT/H op 30 part_number=SYN-VL06; SYN-VL06-DWG/H §2 part_number=SYN-VL06.\",\"SYN-VL06-RT/H op 30 part_revision=H; SYN-VL06-DWG/H §2 part_revision=H.\",\"SYN-VL06-RT/H op 30 material=SYN-P5; SYN-VL06-DWG/H §2 material=SYN-P5.\",\"SYN-VL06-RT/H op 30 stock_thickness_mm=2.65; SYN-VL06-DWG/H §2 stock_thickness_mm=2.65.\"],\"revision\":\"H\",\"verdict\":\"release\"}",
+              "hash": "fc811151deafd8fa96d0057c0a506c0d",
+              "metadata": {
+                "case_id": "SYW-08",
+                "context_key": "contextcon::formtrace-demo-v1::SYW-08::H",
+                "meko_agent_id": "bom-reviewer",
+                "meko_conversation_id": "4f5629139148972ea66394e63f9bbba7",
+                "meko_datapack_id": "6eb56214-a7cc-4bfe-8694-9589fad968b6",
+                "meko_user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+                "revision": "H"
+              },
+              "score": 0.3515182699544472,
+              "raw_similarity_score": 0.4827691912651062,
+              "created_at": "2026-12-21T20:50:15.061Z",
+              "updated_at": "2026-12-21T20:50:15.062Z",
+              "user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+              "agent_id": "bom-reviewer",
+              "run_id": "4f5629139148972ea66394e63f9bbba7",
+              "role": "user",
+              "memory_id": "0d07b2d1-a914-44ee-857c-0fa6928c02cf",
+              "text": "contextcon::formtrace-demo-v1::SYW-08::H\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-VL06-BOM/H item 20 part_number=SYN-VL06; SYN-VL06-DWG/H §2 part_number=SYN-VL06.\",\"SYN-VL06-BOM/H item 20 part_revision=H; SYN-VL06-DWG/H §2 part_revision=H.\",\"SYN-VL06-BOM/H item 20 material=SYN-P5; SYN-VL06-DWG/H §2 material=SYN-P5.\",\"SYN-VL06-BOM/H item 20 stock_thickness_mm=2.65; SYN-VL06-DWG/H §2 stock_thickness_mm=2.65.\",\"SYN-VL06-RT/H op 30 part_number=SYN-VL06; SYN-VL06-DWG/H §2 part_number=SYN-VL06.\",\"SYN-VL06-RT/H op 30 part_revision=H; SYN-VL06-DWG/H §2 part_revision=H.\",\"SYN-VL06-RT/H op 30 material=SYN-P5; SYN-VL06-DWG/H §2 material=SYN-P5.\",\"SYN-VL06-RT/H op 30 stock_thickness_mm=2.65; SYN-VL06-DWG/H §2 stock_thickness_mm=2.65.\"],\"revision\":\"H\",\"verdict\":\"release\"}"
+            }
+          ]
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "decide",
+          "input": {
+            "process": {
+              "verdict": "release",
+              "evidence": [
+                "SYN-VL06-PKT/H feature review against SYN-MOLD-7: Normal section at a molded wall-to-boss junction. Section ratio is an internal screening threshold.",
+                "Context reference for method only: https://www.protolabs.com/en-gb/resources/design-tips/design-essentials-for-injection-moulding/",
+                "SYN-VL06-DWG/H section D-D: junction max 3.570 mm / wall min 2.500 mm = 1.428; limit 1.450.",
+                "The ratio screens local section growth; resin, cooling and cosmetic behavior require separate review."
+              ],
+              "action": "Proceed to the next documentation gate within this review scope.",
+              "revision": "H"
+            },
+            "recovered_bom": {
+              "action": "Proceed to the next documentation gate within this review scope.",
+              "evidence": [
+                "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+                "SYN-VL06-BOM/H item 20 part_number=SYN-VL06; SYN-VL06-DWG/H §2 part_number=SYN-VL06.",
+                "SYN-VL06-BOM/H item 20 part_revision=H; SYN-VL06-DWG/H §2 part_revision=H.",
+                "SYN-VL06-BOM/H item 20 material=SYN-P5; SYN-VL06-DWG/H §2 material=SYN-P5.",
+                "SYN-VL06-BOM/H item 20 stock_thickness_mm=2.65; SYN-VL06-DWG/H §2 stock_thickness_mm=2.65.",
+                "SYN-VL06-RT/H op 30 part_number=SYN-VL06; SYN-VL06-DWG/H §2 part_number=SYN-VL06.",
+                "SYN-VL06-RT/H op 30 part_revision=H; SYN-VL06-DWG/H §2 part_revision=H.",
+                "SYN-VL06-RT/H op 30 material=SYN-P5; SYN-VL06-DWG/H §2 material=SYN-P5.",
+                "SYN-VL06-RT/H op 30 stock_thickness_mm=2.65; SYN-VL06-DWG/H §2 stock_thickness_mm=2.65."
+              ],
+              "revision": "H",
+              "verdict": "release"
+            },
+            "context_status": "was verified"
+          },
+          "output": {
+            "verdict": "release",
+            "basis": "Process check returned release; same-revision BOM review returned release. The more restrictive verdict governs.",
+            "process_only": "release",
+            "context_influenced_verdict": false
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "SYW-09",
+        "title": "Cup worksheet counts the feed annulus twice",
+        "revision": "B",
+        "documents": {
+          "drawing": {
+            "part_number": "SYN-CP24",
+            "part_revision": "B",
+            "material": "SYN-ST6",
+            "stock_thickness_mm": 0.73,
+            "ref": "SYN-CP24-DWG/B §2"
+          },
+          "bom": {
+            "part_number": "SYN-CP24",
+            "part_revision": "B",
+            "material": "SYN-ST6",
+            "stock_thickness_mm": 0.73,
+            "ref": "SYN-CP24-BOM/B item 20"
+          },
+          "route": {
+            "part_number": "SYN-CP24",
+            "part_revision": "B",
+            "material": "SYN-ST6",
+            "stock_thickness_mm": 0.73,
+            "ref": "SYN-CP24-RT/B op 30"
+          }
+        },
+        "policy": {
+          "document_rule": "SYN-DOC-1",
+          "process_rule": {
+            "max_arithmetic_error_mm": 0.2,
+            "ref": "SYN-FORM-8",
+            "scope": "Ideal mid-surface area balance for a thin unflanged cylindrical cup, excluding corner radius and trim.",
+            "method_reference": "https://akbis.gantep.edu.tr/yonetim/upload/files/148576-2617.pdf#page=30"
+          }
+        },
+        "process": {
+          "ref": "SYN-CP24-PKT/B feature review",
+          "kind": "draw",
+          "part_revision": "B",
+          "model": "unflanged_cylinder_constant_thickness_mid_surface",
+          "mid_diameter_mm": 43.5,
+          "straight_height_mm": 9.25,
+          "reported_ideal_mm": 71.49,
+          "intended_use": "study_only"
+        }
+      },
+      "events": [
+        {
+          "actor": "bom-reviewer",
+          "tool": "review_bom",
+          "input": {
+            "case_digest": "f7a251d7bd69873358a612ce588cfc7970efc4e62fbc8d56e5679ea60cfd4789"
+          },
+          "output": {
+            "verdict": "release",
+            "evidence": [
+              "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+              "SYN-CP24-BOM/B item 20 part_number=SYN-CP24; SYN-CP24-DWG/B §2 part_number=SYN-CP24.",
+              "SYN-CP24-BOM/B item 20 part_revision=B; SYN-CP24-DWG/B §2 part_revision=B.",
+              "SYN-CP24-BOM/B item 20 material=SYN-ST6; SYN-CP24-DWG/B §2 material=SYN-ST6.",
+              "SYN-CP24-BOM/B item 20 stock_thickness_mm=0.73; SYN-CP24-DWG/B §2 stock_thickness_mm=0.73.",
+              "SYN-CP24-RT/B op 30 part_number=SYN-CP24; SYN-CP24-DWG/B §2 part_number=SYN-CP24.",
+              "SYN-CP24-RT/B op 30 part_revision=B; SYN-CP24-DWG/B §2 part_revision=B.",
+              "SYN-CP24-RT/B op 30 material=SYN-ST6; SYN-CP24-DWG/B §2 material=SYN-ST6.",
+              "SYN-CP24-RT/B op 30 stock_thickness_mm=0.73; SYN-CP24-DWG/B §2 stock_thickness_mm=0.73."
+            ],
+            "action": "Proceed to the next documentation gate within this review scope.",
+            "revision": "B"
+          }
+        },
+        {
+          "actor": "bom-reviewer",
+          "tool": "add_memory",
+          "input": {
+            "text": "contextcon::formtrace-demo-v1::SYW-09::B\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-CP24-BOM/B item 20 part_number=SYN-CP24; SYN-CP24-DWG/B §2 part_number=SYN-CP24.\",\"SYN-CP24-BOM/B item 20 part_revision=B; SYN-CP24-DWG/B §2 part_revision=B.\",\"SYN-CP24-BOM/B item 20 material=SYN-ST6; SYN-CP24-DWG/B §2 material=SYN-ST6.\",\"SYN-CP24-BOM/B item 20 stock_thickness_mm=0.73; SYN-CP24-DWG/B §2 stock_thickness_mm=0.73.\",\"SYN-CP24-RT/B op 30 part_number=SYN-CP24; SYN-CP24-DWG/B §2 part_number=SYN-CP24.\",\"SYN-CP24-RT/B op 30 part_revision=B; SYN-CP24-DWG/B §2 part_revision=B.\",\"SYN-CP24-RT/B op 30 material=SYN-ST6; SYN-CP24-DWG/B §2 material=SYN-ST6.\",\"SYN-CP24-RT/B op 30 stock_thickness_mm=0.73; SYN-CP24-DWG/B §2 stock_thickness_mm=0.73.\"],\"revision\":\"B\",\"verdict\":\"release\"}",
+            "content_digest": "67b2ef584184ddf9d129d7dc17e9e582758eefb43fe5d8b77b36678b1b9896c8",
+            "metadata": {
+              "context_key": "contextcon::formtrace-demo-v1::SYW-09::B",
+              "case_id": "SYW-09",
+              "revision": "B"
+            }
+          },
+          "output": {
+            "id": "f50b2a0d-c60d-4715-a06d-f1bcd668ed83",
+            "memory": "contextcon::formtrace-demo-v1::SYW-09::B\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-CP24-BOM/B item 20 part_number=SYN-CP24; SYN-CP24-DWG/B §2 part_number=SYN-CP24.\",\"SYN-CP24-BOM/B item 20 part_revision=B; SYN-CP24-DWG/B §2 part_revision=B.\",\"SYN-CP24-BOM/B item 20 material=SYN-ST6; SYN-CP24-DWG/B §2 material=SYN-ST6.\",\"SYN-CP24-BOM/B item 20 stock_thickness_mm=0.73; SYN-CP24-DWG/B §2 stock_thickness_mm=0.73.\",\"SYN-CP24-RT/B op 30 part_number=SYN-CP24; SYN-CP24-DWG/B §2 part_number=SYN-CP24.\",\"SYN-CP24-RT/B op 30 part_revision=B; SYN-CP24-DWG/B §2 part_revision=B.\",\"SYN-CP24-RT/B op 30 material=SYN-ST6; SYN-CP24-DWG/B §2 material=SYN-ST6.\",\"SYN-CP24-RT/B op 30 stock_thickness_mm=0.73; SYN-CP24-DWG/B §2 stock_thickness_mm=0.73.\"],\"revision\":\"B\",\"verdict\":\"release\"}",
+            "event": "ADD",
+            "actor_id": null,
+            "role": "user",
+            "memory_id": "f50b2a0d-c60d-4715-a06d-f1bcd668ed83",
+            "text": "contextcon::formtrace-demo-v1::SYW-09::B\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-CP24-BOM/B item 20 part_number=SYN-CP24; SYN-CP24-DWG/B §2 part_number=SYN-CP24.\",\"SYN-CP24-BOM/B item 20 part_revision=B; SYN-CP24-DWG/B §2 part_revision=B.\",\"SYN-CP24-BOM/B item 20 material=SYN-ST6; SYN-CP24-DWG/B §2 material=SYN-ST6.\",\"SYN-CP24-BOM/B item 20 stock_thickness_mm=0.73; SYN-CP24-DWG/B §2 stock_thickness_mm=0.73.\",\"SYN-CP24-RT/B op 30 part_number=SYN-CP24; SYN-CP24-DWG/B §2 part_number=SYN-CP24.\",\"SYN-CP24-RT/B op 30 part_revision=B; SYN-CP24-DWG/B §2 part_revision=B.\",\"SYN-CP24-RT/B op 30 material=SYN-ST6; SYN-CP24-DWG/B §2 material=SYN-ST6.\",\"SYN-CP24-RT/B op 30 stock_thickness_mm=0.73; SYN-CP24-DWG/B §2 stock_thickness_mm=0.73.\"],\"revision\":\"B\",\"verdict\":\"release\"}"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "verify_process",
+          "input": {
+            "case_digest": "f7a251d7bd69873358a612ce588cfc7970efc4e62fbc8d56e5679ea60cfd4789"
+          },
+          "output": {
+            "verdict": "correct",
+            "evidence": [
+              "SYN-CP24-PKT/B feature review against SYN-FORM-8: Ideal mid-surface area balance for a thin unflanged cylindrical cup, excluding corner radius and trim.",
+              "Context reference for method only: https://akbis.gantep.edu.tr/yonetim/upload/files/148576-2617.pdf#page=30",
+              "Ideal mid-surface area gives blank diameter sqrt(43.5² + 4 × 43.5 × 9.25) = 59.176 mm; wall area is supplied from the annulus outside the bottom footprint.",
+              "The screen omits corner and trim geometry, thinning, draw ratio limits and tooling; it cannot qualify a tooling or production blank.",
+              "Reported 71.490 mm differs by 12.314 mm; allowed arithmetic error is 0.200 mm."
+            ],
+            "action": "Correct the ideal study diameter without counting the annulus twice.",
+            "revision": "B"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "search_memory",
+          "input": {
+            "query": "contextcon::formtrace-demo-v1::SYW-09::B",
+            "limit": 5
+          },
+          "output": [
+            {
+              "id": "f50b2a0d-c60d-4715-a06d-f1bcd668ed83",
+              "memory": "contextcon::formtrace-demo-v1::SYW-09::B\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-CP24-BOM/B item 20 part_number=SYN-CP24; SYN-CP24-DWG/B §2 part_number=SYN-CP24.\",\"SYN-CP24-BOM/B item 20 part_revision=B; SYN-CP24-DWG/B §2 part_revision=B.\",\"SYN-CP24-BOM/B item 20 material=SYN-ST6; SYN-CP24-DWG/B §2 material=SYN-ST6.\",\"SYN-CP24-BOM/B item 20 stock_thickness_mm=0.73; SYN-CP24-DWG/B §2 stock_thickness_mm=0.73.\",\"SYN-CP24-RT/B op 30 part_number=SYN-CP24; SYN-CP24-DWG/B §2 part_number=SYN-CP24.\",\"SYN-CP24-RT/B op 30 part_revision=B; SYN-CP24-DWG/B §2 part_revision=B.\",\"SYN-CP24-RT/B op 30 material=SYN-ST6; SYN-CP24-DWG/B §2 material=SYN-ST6.\",\"SYN-CP24-RT/B op 30 stock_thickness_mm=0.73; SYN-CP24-DWG/B §2 stock_thickness_mm=0.73.\"],\"revision\":\"B\",\"verdict\":\"release\"}",
+              "hash": "2b66faed8b53ad9e509d3b819a4867b2",
+              "metadata": {
+                "case_id": "SYW-09",
+                "context_key": "contextcon::formtrace-demo-v1::SYW-09::B",
+                "meko_agent_id": "bom-reviewer",
+                "meko_conversation_id": "25ac030a119bade8b71678468e469a9c",
+                "meko_datapack_id": "6eb56214-a7cc-4bfe-8694-9589fad968b6",
+                "meko_user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+                "revision": "B"
+              },
+              "score": 0.2742078821090653,
+              "raw_similarity_score": 0.484993577003479,
+              "created_at": "2026-12-21T20:50:15.088Z",
+              "updated_at": "2026-12-21T20:50:15.089Z",
+              "user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+              "agent_id": "bom-reviewer",
+              "run_id": "25ac030a119bade8b71678468e469a9c",
+              "role": "user",
+              "memory_id": "f50b2a0d-c60d-4715-a06d-f1bcd668ed83",
+              "text": "contextcon::formtrace-demo-v1::SYW-09::B\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-CP24-BOM/B item 20 part_number=SYN-CP24; SYN-CP24-DWG/B §2 part_number=SYN-CP24.\",\"SYN-CP24-BOM/B item 20 part_revision=B; SYN-CP24-DWG/B §2 part_revision=B.\",\"SYN-CP24-BOM/B item 20 material=SYN-ST6; SYN-CP24-DWG/B §2 material=SYN-ST6.\",\"SYN-CP24-BOM/B item 20 stock_thickness_mm=0.73; SYN-CP24-DWG/B §2 stock_thickness_mm=0.73.\",\"SYN-CP24-RT/B op 30 part_number=SYN-CP24; SYN-CP24-DWG/B §2 part_number=SYN-CP24.\",\"SYN-CP24-RT/B op 30 part_revision=B; SYN-CP24-DWG/B §2 part_revision=B.\",\"SYN-CP24-RT/B op 30 material=SYN-ST6; SYN-CP24-DWG/B §2 material=SYN-ST6.\",\"SYN-CP24-RT/B op 30 stock_thickness_mm=0.73; SYN-CP24-DWG/B §2 stock_thickness_mm=0.73.\"],\"revision\":\"B\",\"verdict\":\"release\"}"
+            }
+          ]
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "decide",
+          "input": {
+            "process": {
+              "verdict": "correct",
+              "evidence": [
+                "SYN-CP24-PKT/B feature review against SYN-FORM-8: Ideal mid-surface area balance for a thin unflanged cylindrical cup, excluding corner radius and trim.",
+                "Context reference for method only: https://akbis.gantep.edu.tr/yonetim/upload/files/148576-2617.pdf#page=30",
+                "Ideal mid-surface area gives blank diameter sqrt(43.5² + 4 × 43.5 × 9.25) = 59.176 mm; wall area is supplied from the annulus outside the bottom footprint.",
+                "The screen omits corner and trim geometry, thinning, draw ratio limits and tooling; it cannot qualify a tooling or production blank.",
+                "Reported 71.490 mm differs by 12.314 mm; allowed arithmetic error is 0.200 mm."
+              ],
+              "action": "Correct the ideal study diameter without counting the annulus twice.",
+              "revision": "B"
+            },
+            "recovered_bom": {
+              "action": "Proceed to the next documentation gate within this review scope.",
+              "evidence": [
+                "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+                "SYN-CP24-BOM/B item 20 part_number=SYN-CP24; SYN-CP24-DWG/B §2 part_number=SYN-CP24.",
+                "SYN-CP24-BOM/B item 20 part_revision=B; SYN-CP24-DWG/B §2 part_revision=B.",
+                "SYN-CP24-BOM/B item 20 material=SYN-ST6; SYN-CP24-DWG/B §2 material=SYN-ST6.",
+                "SYN-CP24-BOM/B item 20 stock_thickness_mm=0.73; SYN-CP24-DWG/B §2 stock_thickness_mm=0.73.",
+                "SYN-CP24-RT/B op 30 part_number=SYN-CP24; SYN-CP24-DWG/B §2 part_number=SYN-CP24.",
+                "SYN-CP24-RT/B op 30 part_revision=B; SYN-CP24-DWG/B §2 part_revision=B.",
+                "SYN-CP24-RT/B op 30 material=SYN-ST6; SYN-CP24-DWG/B §2 material=SYN-ST6.",
+                "SYN-CP24-RT/B op 30 stock_thickness_mm=0.73; SYN-CP24-DWG/B §2 stock_thickness_mm=0.73."
+              ],
+              "revision": "B",
+              "verdict": "release"
+            },
+            "context_status": "was verified"
+          },
+          "output": {
+            "verdict": "correct",
+            "basis": "Process check returned correct; same-revision BOM review returned release. The more restrictive verdict governs.",
+            "process_only": "correct",
+            "context_influenced_verdict": false
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "SYW-10",
+        "title": "Ideal blank entered for tooling release",
+        "revision": "D",
+        "documents": {
+          "drawing": {
+            "part_number": "SYN-TC09",
+            "part_revision": "D",
+            "material": "SYN-ST2",
+            "stock_thickness_mm": 0.88,
+            "ref": "SYN-TC09-DWG/D §2"
+          },
+          "bom": {
+            "part_number": "SYN-TC09",
+            "part_revision": "D",
+            "material": "SYN-ST2",
+            "stock_thickness_mm": 0.88,
+            "ref": "SYN-TC09-BOM/D item 20"
+          },
+          "route": {
+            "part_number": "SYN-TC09",
+            "part_revision": "D",
+            "material": "SYN-ST2",
+            "stock_thickness_mm": 0.83,
+            "ref": "SYN-TC09-RT/D op 30"
+          }
+        },
+        "policy": {
+          "document_rule": "SYN-DOC-1",
+          "process_rule": {
+            "max_arithmetic_error_mm": 0.2,
+            "ref": "SYN-FORM-8",
+            "scope": "Ideal mid-surface area balance for a thin unflanged cylindrical cup, excluding corner radius and trim.",
+            "method_reference": "https://akbis.gantep.edu.tr/yonetim/upload/files/148576-2617.pdf#page=30"
+          }
+        },
+        "process": {
+          "ref": "SYN-TC09-PKT/D feature review",
+          "kind": "draw",
+          "part_revision": "D",
+          "model": "unflanged_cylinder_constant_thickness_mid_surface",
+          "mid_diameter_mm": 38.25,
+          "straight_height_mm": 7.2,
+          "reported_ideal_mm": 50.64,
+          "intended_use": "manufacturing_blank"
+        }
+      },
+      "events": [
+        {
+          "actor": "bom-reviewer",
+          "tool": "review_bom",
+          "input": {
+            "case_digest": "0e2f09be2512a3a0ed1ff78012a20f7772445e55ea82ebf26e5a74207b4f03bd"
+          },
+          "output": {
+            "verdict": "correct",
+            "evidence": [
+              "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+              "SYN-TC09-BOM/D item 20 part_number=SYN-TC09; SYN-TC09-DWG/D §2 part_number=SYN-TC09.",
+              "SYN-TC09-BOM/D item 20 part_revision=D; SYN-TC09-DWG/D §2 part_revision=D.",
+              "SYN-TC09-BOM/D item 20 material=SYN-ST2; SYN-TC09-DWG/D §2 material=SYN-ST2.",
+              "SYN-TC09-BOM/D item 20 stock_thickness_mm=0.88; SYN-TC09-DWG/D §2 stock_thickness_mm=0.88.",
+              "SYN-TC09-RT/D op 30 part_number=SYN-TC09; SYN-TC09-DWG/D §2 part_number=SYN-TC09.",
+              "SYN-TC09-RT/D op 30 part_revision=D; SYN-TC09-DWG/D §2 part_revision=D.",
+              "SYN-TC09-RT/D op 30 material=SYN-ST2; SYN-TC09-DWG/D §2 material=SYN-ST2.",
+              "SYN-TC09-RT/D op 30 stock_thickness_mm=0.83; SYN-TC09-DWG/D §2 stock_thickness_mm=0.88."
+            ],
+            "action": "Reconcile the listed BOM or route fields with the controlled drawing and repeat review.",
+            "revision": "D"
+          }
+        },
+        {
+          "actor": "bom-reviewer",
+          "tool": "add_memory",
+          "input": {
+            "text": "contextcon::formtrace-demo-v1::SYW-10::D\n{\"action\":\"Reconcile the listed BOM or route fields with the controlled drawing and repeat review.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-TC09-BOM/D item 20 part_number=SYN-TC09; SYN-TC09-DWG/D §2 part_number=SYN-TC09.\",\"SYN-TC09-BOM/D item 20 part_revision=D; SYN-TC09-DWG/D §2 part_revision=D.\",\"SYN-TC09-BOM/D item 20 material=SYN-ST2; SYN-TC09-DWG/D §2 material=SYN-ST2.\",\"SYN-TC09-BOM/D item 20 stock_thickness_mm=0.88; SYN-TC09-DWG/D §2 stock_thickness_mm=0.88.\",\"SYN-TC09-RT/D op 30 part_number=SYN-TC09; SYN-TC09-DWG/D §2 part_number=SYN-TC09.\",\"SYN-TC09-RT/D op 30 part_revision=D; SYN-TC09-DWG/D §2 part_revision=D.\",\"SYN-TC09-RT/D op 30 material=SYN-ST2; SYN-TC09-DWG/D §2 material=SYN-ST2.\",\"SYN-TC09-RT/D op 30 stock_thickness_mm=0.83; SYN-TC09-DWG/D §2 stock_thickness_mm=0.88.\"],\"revision\":\"D\",\"verdict\":\"correct\"}",
+            "content_digest": "9e6f6cf7d1043abb6ce786cc33ecd0eeee6b41de05e9e03cc54d49a7d1fd3ea2",
+            "metadata": {
+              "context_key": "contextcon::formtrace-demo-v1::SYW-10::D",
+              "case_id": "SYW-10",
+              "revision": "D"
+            }
+          },
+          "output": {
+            "id": "ef236872-d5e0-4899-94f1-d5eef4a994b6",
+            "memory": "contextcon::formtrace-demo-v1::SYW-10::D\n{\"action\":\"Reconcile the listed BOM or route fields with the controlled drawing and repeat review.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-TC09-BOM/D item 20 part_number=SYN-TC09; SYN-TC09-DWG/D §2 part_number=SYN-TC09.\",\"SYN-TC09-BOM/D item 20 part_revision=D; SYN-TC09-DWG/D §2 part_revision=D.\",\"SYN-TC09-BOM/D item 20 material=SYN-ST2; SYN-TC09-DWG/D §2 material=SYN-ST2.\",\"SYN-TC09-BOM/D item 20 stock_thickness_mm=0.88; SYN-TC09-DWG/D §2 stock_thickness_mm=0.88.\",\"SYN-TC09-RT/D op 30 part_number=SYN-TC09; SYN-TC09-DWG/D §2 part_number=SYN-TC09.\",\"SYN-TC09-RT/D op 30 part_revision=D; SYN-TC09-DWG/D §2 part_revision=D.\",\"SYN-TC09-RT/D op 30 material=SYN-ST2; SYN-TC09-DWG/D §2 material=SYN-ST2.\",\"SYN-TC09-RT/D op 30 stock_thickness_mm=0.83; SYN-TC09-DWG/D §2 stock_thickness_mm=0.88.\"],\"revision\":\"D\",\"verdict\":\"correct\"}",
+            "event": "ADD",
+            "actor_id": null,
+            "role": "user",
+            "memory_id": "ef236872-d5e0-4899-94f1-d5eef4a994b6",
+            "text": "contextcon::formtrace-demo-v1::SYW-10::D\n{\"action\":\"Reconcile the listed BOM or route fields with the controlled drawing and repeat review.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-TC09-BOM/D item 20 part_number=SYN-TC09; SYN-TC09-DWG/D §2 part_number=SYN-TC09.\",\"SYN-TC09-BOM/D item 20 part_revision=D; SYN-TC09-DWG/D §2 part_revision=D.\",\"SYN-TC09-BOM/D item 20 material=SYN-ST2; SYN-TC09-DWG/D §2 material=SYN-ST2.\",\"SYN-TC09-BOM/D item 20 stock_thickness_mm=0.88; SYN-TC09-DWG/D §2 stock_thickness_mm=0.88.\",\"SYN-TC09-RT/D op 30 part_number=SYN-TC09; SYN-TC09-DWG/D §2 part_number=SYN-TC09.\",\"SYN-TC09-RT/D op 30 part_revision=D; SYN-TC09-DWG/D §2 part_revision=D.\",\"SYN-TC09-RT/D op 30 material=SYN-ST2; SYN-TC09-DWG/D §2 material=SYN-ST2.\",\"SYN-TC09-RT/D op 30 stock_thickness_mm=0.83; SYN-TC09-DWG/D §2 stock_thickness_mm=0.88.\"],\"revision\":\"D\",\"verdict\":\"correct\"}"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "verify_process",
+          "input": {
+            "case_digest": "0e2f09be2512a3a0ed1ff78012a20f7772445e55ea82ebf26e5a74207b4f03bd"
+          },
+          "output": {
+            "verdict": "human_review",
+            "evidence": [
+              "SYN-TC09-PKT/D feature review against SYN-FORM-8: Ideal mid-surface area balance for a thin unflanged cylindrical cup, excluding corner radius and trim.",
+              "Context reference for method only: https://akbis.gantep.edu.tr/yonetim/upload/files/148576-2617.pdf#page=30",
+              "Ideal mid-surface area gives blank diameter sqrt(38.25² + 4 × 38.25 × 7.2) = 50.642 mm; wall area is supplied from the annulus outside the bottom footprint.",
+              "The screen omits corner and trim geometry, thinning, draw ratio limits and tooling; it cannot qualify a tooling or production blank."
+            ],
+            "action": "Replace the manufacturing value with a process-engineer-reviewed blank study.",
+            "revision": "D"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "search_memory",
+          "input": {
+            "query": "contextcon::formtrace-demo-v1::SYW-10::D",
+            "limit": 5
+          },
+          "output": [
+            {
+              "id": "ef236872-d5e0-4899-94f1-d5eef4a994b6",
+              "memory": "contextcon::formtrace-demo-v1::SYW-10::D\n{\"action\":\"Reconcile the listed BOM or route fields with the controlled drawing and repeat review.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-TC09-BOM/D item 20 part_number=SYN-TC09; SYN-TC09-DWG/D §2 part_number=SYN-TC09.\",\"SYN-TC09-BOM/D item 20 part_revision=D; SYN-TC09-DWG/D §2 part_revision=D.\",\"SYN-TC09-BOM/D item 20 material=SYN-ST2; SYN-TC09-DWG/D §2 material=SYN-ST2.\",\"SYN-TC09-BOM/D item 20 stock_thickness_mm=0.88; SYN-TC09-DWG/D §2 stock_thickness_mm=0.88.\",\"SYN-TC09-RT/D op 30 part_number=SYN-TC09; SYN-TC09-DWG/D §2 part_number=SYN-TC09.\",\"SYN-TC09-RT/D op 30 part_revision=D; SYN-TC09-DWG/D §2 part_revision=D.\",\"SYN-TC09-RT/D op 30 material=SYN-ST2; SYN-TC09-DWG/D §2 material=SYN-ST2.\",\"SYN-TC09-RT/D op 30 stock_thickness_mm=0.83; SYN-TC09-DWG/D §2 stock_thickness_mm=0.88.\"],\"revision\":\"D\",\"verdict\":\"correct\"}",
+              "hash": "6f3aadfd6072352c380576f654dbf1f4",
+              "metadata": {
+                "case_id": "SYW-10",
+                "context_key": "contextcon::formtrace-demo-v1::SYW-10::D",
+                "meko_agent_id": "bom-reviewer",
+                "meko_conversation_id": "3429c2f5ca39944969a718ca764fdb01",
+                "meko_datapack_id": "6eb56214-a7cc-4bfe-8694-9589fad968b6",
+                "meko_user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+                "revision": "D"
+              },
+              "score": 0.29089720993400814,
+              "raw_similarity_score": 0.4505910873413086,
+              "created_at": "2026-12-21T20:50:15.113Z",
+              "updated_at": "2026-12-21T20:50:15.113Z",
+              "user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+              "agent_id": "bom-reviewer",
+              "run_id": "3429c2f5ca39944969a718ca764fdb01",
+              "role": "user",
+              "memory_id": "ef236872-d5e0-4899-94f1-d5eef4a994b6",
+              "text": "contextcon::formtrace-demo-v1::SYW-10::D\n{\"action\":\"Reconcile the listed BOM or route fields with the controlled drawing and repeat review.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-TC09-BOM/D item 20 part_number=SYN-TC09; SYN-TC09-DWG/D §2 part_number=SYN-TC09.\",\"SYN-TC09-BOM/D item 20 part_revision=D; SYN-TC09-DWG/D §2 part_revision=D.\",\"SYN-TC09-BOM/D item 20 material=SYN-ST2; SYN-TC09-DWG/D §2 material=SYN-ST2.\",\"SYN-TC09-BOM/D item 20 stock_thickness_mm=0.88; SYN-TC09-DWG/D §2 stock_thickness_mm=0.88.\",\"SYN-TC09-RT/D op 30 part_number=SYN-TC09; SYN-TC09-DWG/D §2 part_number=SYN-TC09.\",\"SYN-TC09-RT/D op 30 part_revision=D; SYN-TC09-DWG/D §2 part_revision=D.\",\"SYN-TC09-RT/D op 30 material=SYN-ST2; SYN-TC09-DWG/D §2 material=SYN-ST2.\",\"SYN-TC09-RT/D op 30 stock_thickness_mm=0.83; SYN-TC09-DWG/D §2 stock_thickness_mm=0.88.\"],\"revision\":\"D\",\"verdict\":\"correct\"}"
+            }
+          ]
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "decide",
+          "input": {
+            "process": {
+              "verdict": "human_review",
+              "evidence": [
+                "SYN-TC09-PKT/D feature review against SYN-FORM-8: Ideal mid-surface area balance for a thin unflanged cylindrical cup, excluding corner radius and trim.",
+                "Context reference for method only: https://akbis.gantep.edu.tr/yonetim/upload/files/148576-2617.pdf#page=30",
+                "Ideal mid-surface area gives blank diameter sqrt(38.25² + 4 × 38.25 × 7.2) = 50.642 mm; wall area is supplied from the annulus outside the bottom footprint.",
+                "The screen omits corner and trim geometry, thinning, draw ratio limits and tooling; it cannot qualify a tooling or production blank."
+              ],
+              "action": "Replace the manufacturing value with a process-engineer-reviewed blank study.",
+              "revision": "D"
+            },
+            "recovered_bom": {
+              "action": "Reconcile the listed BOM or route fields with the controlled drawing and repeat review.",
+              "evidence": [
+                "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+                "SYN-TC09-BOM/D item 20 part_number=SYN-TC09; SYN-TC09-DWG/D §2 part_number=SYN-TC09.",
+                "SYN-TC09-BOM/D item 20 part_revision=D; SYN-TC09-DWG/D §2 part_revision=D.",
+                "SYN-TC09-BOM/D item 20 material=SYN-ST2; SYN-TC09-DWG/D §2 material=SYN-ST2.",
+                "SYN-TC09-BOM/D item 20 stock_thickness_mm=0.88; SYN-TC09-DWG/D §2 stock_thickness_mm=0.88.",
+                "SYN-TC09-RT/D op 30 part_number=SYN-TC09; SYN-TC09-DWG/D §2 part_number=SYN-TC09.",
+                "SYN-TC09-RT/D op 30 part_revision=D; SYN-TC09-DWG/D §2 part_revision=D.",
+                "SYN-TC09-RT/D op 30 material=SYN-ST2; SYN-TC09-DWG/D §2 material=SYN-ST2.",
+                "SYN-TC09-RT/D op 30 stock_thickness_mm=0.83; SYN-TC09-DWG/D §2 stock_thickness_mm=0.88."
+              ],
+              "revision": "D",
+              "verdict": "correct"
+            },
+            "context_status": "was verified"
+          },
+          "output": {
+            "verdict": "human_review",
+            "basis": "Process check returned human_review; same-revision BOM review returned correct. The more restrictive verdict governs.",
+            "process_only": "human_review",
+            "context_influenced_verdict": false
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "SYW-11",
+        "title": "Service socket clears its wall but misses reserve",
+        "revision": "C",
+        "documents": {
+          "drawing": {
+            "part_number": "SYN-SA83",
+            "part_revision": "C",
+            "material": "SYN-AL7",
+            "stock_thickness_mm": 4.15,
+            "ref": "SYN-SA83-DWG/C §2"
+          },
+          "bom": {
+            "part_number": "SYN-SA83",
+            "part_revision": "C",
+            "material": "SYN-AL7",
+            "stock_thickness_mm": 4.15,
+            "ref": "SYN-SA83-BOM/C item 20"
+          },
+          "route": {
+            "part_number": "SYN-SA83",
+            "part_revision": "C",
+            "material": "SYN-AL7",
+            "stock_thickness_mm": 4.15,
+            "ref": "SYN-SA83-RT/C op 30"
+          }
+        },
+        "policy": {
+          "document_rule": "SYN-DOC-1",
+          "process_rule": {
+            "minimum_clearance_mm": 0.55,
+            "ref": "SYN-ASSY-5",
+            "scope": "Straight axial insertion near one flat parallel wall; ignore handle swing, angular access, and torque.",
+            "method_reference": "Synthetic plane-cylinder geometry: closest wall distance minus maximum tool radius."
+          }
+        },
+        "process": {
+          "ref": "SYN-SA83-PKT/C feature review",
+          "kind": "socket",
+          "part_revision": "C",
+          "pose": "final_axial_insertion",
+          "obstacle": "flat_parallel_wall",
+          "socket_max_diameter_mm": 18.2,
+          "axis_to_wall_minus_mm": 0.28,
+          "axis_to_wall_mm": 9.76
+        }
+      },
+      "events": [
+        {
+          "actor": "bom-reviewer",
+          "tool": "review_bom",
+          "input": {
+            "case_digest": "c2e30fbffaa64dc76cd6229595b1f04abf3ec703ce718e13cd998151d1331ed1"
+          },
+          "output": {
+            "verdict": "release",
+            "evidence": [
+              "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+              "SYN-SA83-BOM/C item 20 part_number=SYN-SA83; SYN-SA83-DWG/C §2 part_number=SYN-SA83.",
+              "SYN-SA83-BOM/C item 20 part_revision=C; SYN-SA83-DWG/C §2 part_revision=C.",
+              "SYN-SA83-BOM/C item 20 material=SYN-AL7; SYN-SA83-DWG/C §2 material=SYN-AL7.",
+              "SYN-SA83-BOM/C item 20 stock_thickness_mm=4.15; SYN-SA83-DWG/C §2 stock_thickness_mm=4.15.",
+              "SYN-SA83-RT/C op 30 part_number=SYN-SA83; SYN-SA83-DWG/C §2 part_number=SYN-SA83.",
+              "SYN-SA83-RT/C op 30 part_revision=C; SYN-SA83-DWG/C §2 part_revision=C.",
+              "SYN-SA83-RT/C op 30 material=SYN-AL7; SYN-SA83-DWG/C §2 material=SYN-AL7.",
+              "SYN-SA83-RT/C op 30 stock_thickness_mm=4.15; SYN-SA83-DWG/C §2 stock_thickness_mm=4.15."
+            ],
+            "action": "Proceed to the next documentation gate within this review scope.",
+            "revision": "C"
+          }
+        },
+        {
+          "actor": "bom-reviewer",
+          "tool": "add_memory",
+          "input": {
+            "text": "contextcon::formtrace-demo-v1::SYW-11::C\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-SA83-BOM/C item 20 part_number=SYN-SA83; SYN-SA83-DWG/C §2 part_number=SYN-SA83.\",\"SYN-SA83-BOM/C item 20 part_revision=C; SYN-SA83-DWG/C §2 part_revision=C.\",\"SYN-SA83-BOM/C item 20 material=SYN-AL7; SYN-SA83-DWG/C §2 material=SYN-AL7.\",\"SYN-SA83-BOM/C item 20 stock_thickness_mm=4.15; SYN-SA83-DWG/C §2 stock_thickness_mm=4.15.\",\"SYN-SA83-RT/C op 30 part_number=SYN-SA83; SYN-SA83-DWG/C §2 part_number=SYN-SA83.\",\"SYN-SA83-RT/C op 30 part_revision=C; SYN-SA83-DWG/C §2 part_revision=C.\",\"SYN-SA83-RT/C op 30 material=SYN-AL7; SYN-SA83-DWG/C §2 material=SYN-AL7.\",\"SYN-SA83-RT/C op 30 stock_thickness_mm=4.15; SYN-SA83-DWG/C §2 stock_thickness_mm=4.15.\"],\"revision\":\"C\",\"verdict\":\"release\"}",
+            "content_digest": "21fd7ba080253010cd9da6d5917b58c134d01ddb9627dfa4ecab304734994636",
+            "metadata": {
+              "context_key": "contextcon::formtrace-demo-v1::SYW-11::C",
+              "case_id": "SYW-11",
+              "revision": "C"
+            }
+          },
+          "output": {
+            "id": "2deeb3a3-dbd0-47c9-be17-ae9aecf793a2",
+            "memory": "contextcon::formtrace-demo-v1::SYW-11::C\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-SA83-BOM/C item 20 part_number=SYN-SA83; SYN-SA83-DWG/C §2 part_number=SYN-SA83.\",\"SYN-SA83-BOM/C item 20 part_revision=C; SYN-SA83-DWG/C §2 part_revision=C.\",\"SYN-SA83-BOM/C item 20 material=SYN-AL7; SYN-SA83-DWG/C §2 material=SYN-AL7.\",\"SYN-SA83-BOM/C item 20 stock_thickness_mm=4.15; SYN-SA83-DWG/C §2 stock_thickness_mm=4.15.\",\"SYN-SA83-RT/C op 30 part_number=SYN-SA83; SYN-SA83-DWG/C §2 part_number=SYN-SA83.\",\"SYN-SA83-RT/C op 30 part_revision=C; SYN-SA83-DWG/C §2 part_revision=C.\",\"SYN-SA83-RT/C op 30 material=SYN-AL7; SYN-SA83-DWG/C §2 material=SYN-AL7.\",\"SYN-SA83-RT/C op 30 stock_thickness_mm=4.15; SYN-SA83-DWG/C §2 stock_thickness_mm=4.15.\"],\"revision\":\"C\",\"verdict\":\"release\"}",
+            "event": "ADD",
+            "actor_id": null,
+            "role": "user",
+            "memory_id": "2deeb3a3-dbd0-47c9-be17-ae9aecf793a2",
+            "text": "contextcon::formtrace-demo-v1::SYW-11::C\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-SA83-BOM/C item 20 part_number=SYN-SA83; SYN-SA83-DWG/C §2 part_number=SYN-SA83.\",\"SYN-SA83-BOM/C item 20 part_revision=C; SYN-SA83-DWG/C §2 part_revision=C.\",\"SYN-SA83-BOM/C item 20 material=SYN-AL7; SYN-SA83-DWG/C §2 material=SYN-AL7.\",\"SYN-SA83-BOM/C item 20 stock_thickness_mm=4.15; SYN-SA83-DWG/C §2 stock_thickness_mm=4.15.\",\"SYN-SA83-RT/C op 30 part_number=SYN-SA83; SYN-SA83-DWG/C §2 part_number=SYN-SA83.\",\"SYN-SA83-RT/C op 30 part_revision=C; SYN-SA83-DWG/C §2 part_revision=C.\",\"SYN-SA83-RT/C op 30 material=SYN-AL7; SYN-SA83-DWG/C §2 material=SYN-AL7.\",\"SYN-SA83-RT/C op 30 stock_thickness_mm=4.15; SYN-SA83-DWG/C §2 stock_thickness_mm=4.15.\"],\"revision\":\"C\",\"verdict\":\"release\"}"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "verify_process",
+          "input": {
+            "case_digest": "c2e30fbffaa64dc76cd6229595b1f04abf3ec703ce718e13cd998151d1331ed1"
+          },
+          "output": {
+            "verdict": "correct",
+            "evidence": [
+              "SYN-SA83-PKT/C feature review against SYN-ASSY-5: Straight axial insertion near one flat parallel wall; ignore handle swing, angular access, and torque.",
+              "Context reference for method only: Synthetic plane-cylinder geometry: closest wall distance minus maximum tool radius.",
+              "Minimum axis-to-wall distance 9.480 mm − maximum socket radius 9.100 mm = 0.380 mm; reserve 0.550 mm. Positive clearance below reserve."
+            ],
+            "action": "Revise the wall offset or specify a smaller qualified tool envelope and repeat the clearance check.",
+            "revision": "C"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "search_memory",
+          "input": {
+            "query": "contextcon::formtrace-demo-v1::SYW-11::C",
+            "limit": 5
+          },
+          "output": [
+            {
+              "id": "2deeb3a3-dbd0-47c9-be17-ae9aecf793a2",
+              "memory": "contextcon::formtrace-demo-v1::SYW-11::C\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-SA83-BOM/C item 20 part_number=SYN-SA83; SYN-SA83-DWG/C §2 part_number=SYN-SA83.\",\"SYN-SA83-BOM/C item 20 part_revision=C; SYN-SA83-DWG/C §2 part_revision=C.\",\"SYN-SA83-BOM/C item 20 material=SYN-AL7; SYN-SA83-DWG/C §2 material=SYN-AL7.\",\"SYN-SA83-BOM/C item 20 stock_thickness_mm=4.15; SYN-SA83-DWG/C §2 stock_thickness_mm=4.15.\",\"SYN-SA83-RT/C op 30 part_number=SYN-SA83; SYN-SA83-DWG/C §2 part_number=SYN-SA83.\",\"SYN-SA83-RT/C op 30 part_revision=C; SYN-SA83-DWG/C §2 part_revision=C.\",\"SYN-SA83-RT/C op 30 material=SYN-AL7; SYN-SA83-DWG/C §2 material=SYN-AL7.\",\"SYN-SA83-RT/C op 30 stock_thickness_mm=4.15; SYN-SA83-DWG/C §2 stock_thickness_mm=4.15.\"],\"revision\":\"C\",\"verdict\":\"release\"}",
+              "hash": "558e2246407c21a04f9426985b5046f9",
+              "metadata": {
+                "case_id": "SYW-11",
+                "context_key": "contextcon::formtrace-demo-v1::SYW-11::C",
+                "meko_agent_id": "bom-reviewer",
+                "meko_conversation_id": "46b9e1994a0567f2cbe891bc7d67bc3f",
+                "meko_datapack_id": "6eb56214-a7cc-4bfe-8694-9589fad968b6",
+                "meko_user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+                "revision": "C"
+              },
+              "score": 0.27561899332959205,
+              "raw_similarity_score": 0.46231675148010254,
+              "created_at": "2026-12-21T20:50:15.139Z",
+              "updated_at": "2026-12-21T20:50:15.139Z",
+              "user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+              "agent_id": "bom-reviewer",
+              "run_id": "46b9e1994a0567f2cbe891bc7d67bc3f",
+              "role": "user",
+              "memory_id": "2deeb3a3-dbd0-47c9-be17-ae9aecf793a2",
+              "text": "contextcon::formtrace-demo-v1::SYW-11::C\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-SA83-BOM/C item 20 part_number=SYN-SA83; SYN-SA83-DWG/C §2 part_number=SYN-SA83.\",\"SYN-SA83-BOM/C item 20 part_revision=C; SYN-SA83-DWG/C §2 part_revision=C.\",\"SYN-SA83-BOM/C item 20 material=SYN-AL7; SYN-SA83-DWG/C §2 material=SYN-AL7.\",\"SYN-SA83-BOM/C item 20 stock_thickness_mm=4.15; SYN-SA83-DWG/C §2 stock_thickness_mm=4.15.\",\"SYN-SA83-RT/C op 30 part_number=SYN-SA83; SYN-SA83-DWG/C §2 part_number=SYN-SA83.\",\"SYN-SA83-RT/C op 30 part_revision=C; SYN-SA83-DWG/C §2 part_revision=C.\",\"SYN-SA83-RT/C op 30 material=SYN-AL7; SYN-SA83-DWG/C §2 material=SYN-AL7.\",\"SYN-SA83-RT/C op 30 stock_thickness_mm=4.15; SYN-SA83-DWG/C §2 stock_thickness_mm=4.15.\"],\"revision\":\"C\",\"verdict\":\"release\"}"
+            }
+          ]
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "decide",
+          "input": {
+            "process": {
+              "verdict": "correct",
+              "evidence": [
+                "SYN-SA83-PKT/C feature review against SYN-ASSY-5: Straight axial insertion near one flat parallel wall; ignore handle swing, angular access, and torque.",
+                "Context reference for method only: Synthetic plane-cylinder geometry: closest wall distance minus maximum tool radius.",
+                "Minimum axis-to-wall distance 9.480 mm − maximum socket radius 9.100 mm = 0.380 mm; reserve 0.550 mm. Positive clearance below reserve."
+              ],
+              "action": "Revise the wall offset or specify a smaller qualified tool envelope and repeat the clearance check.",
+              "revision": "C"
+            },
+            "recovered_bom": {
+              "action": "Proceed to the next documentation gate within this review scope.",
+              "evidence": [
+                "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+                "SYN-SA83-BOM/C item 20 part_number=SYN-SA83; SYN-SA83-DWG/C §2 part_number=SYN-SA83.",
+                "SYN-SA83-BOM/C item 20 part_revision=C; SYN-SA83-DWG/C §2 part_revision=C.",
+                "SYN-SA83-BOM/C item 20 material=SYN-AL7; SYN-SA83-DWG/C §2 material=SYN-AL7.",
+                "SYN-SA83-BOM/C item 20 stock_thickness_mm=4.15; SYN-SA83-DWG/C §2 stock_thickness_mm=4.15.",
+                "SYN-SA83-RT/C op 30 part_number=SYN-SA83; SYN-SA83-DWG/C §2 part_number=SYN-SA83.",
+                "SYN-SA83-RT/C op 30 part_revision=C; SYN-SA83-DWG/C §2 part_revision=C.",
+                "SYN-SA83-RT/C op 30 material=SYN-AL7; SYN-SA83-DWG/C §2 material=SYN-AL7.",
+                "SYN-SA83-RT/C op 30 stock_thickness_mm=4.15; SYN-SA83-DWG/C §2 stock_thickness_mm=4.15."
+              ],
+              "revision": "C",
+              "verdict": "release"
+            },
+            "context_status": "was verified"
+          },
+          "output": {
+            "verdict": "correct",
+            "basis": "Process check returned correct; same-revision BOM review returned release. The more restrictive verdict governs.",
+            "process_only": "correct",
+            "context_influenced_verdict": false
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "SYW-12",
+        "title": "Service plate receives a fastener-axis offset",
+        "revision": "F",
+        "documents": {
+          "drawing": {
+            "part_number": "SYN-AC63",
+            "part_revision": "F",
+            "material": "SYN-AL6",
+            "stock_thickness_mm": 4.8,
+            "ref": "SYN-AC63-DWG/F §2"
+          },
+          "bom": {
+            "part_number": "SYN-AC63",
+            "part_revision": "E",
+            "material": "SYN-AL6",
+            "stock_thickness_mm": 4.8,
+            "ref": "SYN-AC63-BOM/E item 20"
+          },
+          "route": {
+            "part_number": "SYN-AC63",
+            "part_revision": "F",
+            "material": "SYN-AL6",
+            "stock_thickness_mm": 4.8,
+            "ref": "SYN-AC63-RT/F op 30"
+          }
+        },
+        "policy": {
+          "document_rule": "SYN-DOC-1",
+          "process_rule": {
+            "minimum_clearance_mm": 0.55,
+            "ref": "SYN-ASSY-5",
+            "scope": "Straight axial insertion near one flat parallel wall; ignore handle swing, angular access, and torque.",
+            "method_reference": "Synthetic plane-cylinder geometry: closest wall distance minus maximum tool radius."
+          }
+        },
+        "process": {
+          "ref": "SYN-AC63-PKT/F feature review",
+          "kind": "socket",
+          "part_revision": "F",
+          "pose": "final_axial_insertion",
+          "obstacle": "flat_parallel_wall",
+          "socket_max_diameter_mm": 18.2,
+          "axis_to_wall_minus_mm": 0.28,
+          "axis_to_wall_mm": 10.03
+        }
+      },
+      "events": [
+        {
+          "actor": "bom-reviewer",
+          "tool": "review_bom",
+          "input": {
+            "case_digest": "7d88939dd312db2e72a63409c53875fcfe4aa54b8cdb2efe02913e8b6f3a5ae4"
+          },
+          "output": {
+            "verdict": "correct",
+            "evidence": [
+              "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+              "SYN-AC63-BOM/E item 20 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.",
+              "SYN-AC63-BOM/E item 20 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.",
+              "SYN-AC63-BOM/E item 20 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.",
+              "SYN-AC63-RT/F op 30 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.",
+              "SYN-AC63-RT/F op 30 part_revision=F; SYN-AC63-DWG/F §2 part_revision=F.",
+              "SYN-AC63-RT/F op 30 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.",
+              "SYN-AC63-RT/F op 30 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.",
+              "SYN-AC63-BOM/E item 20 part_revision=E; SYN-AC63-DWG/F §2 part_revision=F."
+            ],
+            "action": "Reconcile the listed BOM or route fields with the controlled drawing and repeat review.",
+            "revision": "F"
+          }
+        },
+        {
+          "actor": "bom-reviewer",
+          "tool": "add_memory",
+          "input": {
+            "text": "contextcon::formtrace-demo-v1::SYW-12::F\n{\"action\":\"Reconcile the listed BOM or route fields with the controlled drawing and repeat review.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-AC63-BOM/E item 20 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.\",\"SYN-AC63-BOM/E item 20 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.\",\"SYN-AC63-BOM/E item 20 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.\",\"SYN-AC63-RT/F op 30 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.\",\"SYN-AC63-RT/F op 30 part_revision=F; SYN-AC63-DWG/F §2 part_revision=F.\",\"SYN-AC63-RT/F op 30 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.\",\"SYN-AC63-RT/F op 30 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.\",\"SYN-AC63-BOM/E item 20 part_revision=E; SYN-AC63-DWG/F §2 part_revision=F.\"],\"revision\":\"F\",\"verdict\":\"correct\"}",
+            "content_digest": "9c6ebdcd83e22d2518bce6dac641002351279d78324acabe7b90718f5bdcdcc3",
+            "metadata": {
+              "context_key": "contextcon::formtrace-demo-v1::SYW-12::F",
+              "case_id": "SYW-12",
+              "revision": "F"
+            }
+          },
+          "output": {
+            "id": "836a2531-aec4-48d3-ade2-c25670ef91e7",
+            "memory": "contextcon::formtrace-demo-v1::SYW-12::F\n{\"action\":\"Reconcile the listed BOM or route fields with the controlled drawing and repeat review.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-AC63-BOM/E item 20 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.\",\"SYN-AC63-BOM/E item 20 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.\",\"SYN-AC63-BOM/E item 20 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.\",\"SYN-AC63-RT/F op 30 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.\",\"SYN-AC63-RT/F op 30 part_revision=F; SYN-AC63-DWG/F §2 part_revision=F.\",\"SYN-AC63-RT/F op 30 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.\",\"SYN-AC63-RT/F op 30 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.\",\"SYN-AC63-BOM/E item 20 part_revision=E; SYN-AC63-DWG/F §2 part_revision=F.\"],\"revision\":\"F\",\"verdict\":\"correct\"}",
+            "event": "ADD",
+            "actor_id": null,
+            "role": "user",
+            "memory_id": "836a2531-aec4-48d3-ade2-c25670ef91e7",
+            "text": "contextcon::formtrace-demo-v1::SYW-12::F\n{\"action\":\"Reconcile the listed BOM or route fields with the controlled drawing and repeat review.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-AC63-BOM/E item 20 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.\",\"SYN-AC63-BOM/E item 20 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.\",\"SYN-AC63-BOM/E item 20 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.\",\"SYN-AC63-RT/F op 30 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.\",\"SYN-AC63-RT/F op 30 part_revision=F; SYN-AC63-DWG/F §2 part_revision=F.\",\"SYN-AC63-RT/F op 30 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.\",\"SYN-AC63-RT/F op 30 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.\",\"SYN-AC63-BOM/E item 20 part_revision=E; SYN-AC63-DWG/F §2 part_revision=F.\"],\"revision\":\"F\",\"verdict\":\"correct\"}"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "verify_process",
+          "input": {
+            "case_digest": "7d88939dd312db2e72a63409c53875fcfe4aa54b8cdb2efe02913e8b6f3a5ae4"
+          },
+          "output": {
+            "verdict": "release",
+            "evidence": [
+              "SYN-AC63-PKT/F feature review against SYN-ASSY-5: Straight axial insertion near one flat parallel wall; ignore handle swing, angular access, and torque.",
+              "Context reference for method only: Synthetic plane-cylinder geometry: closest wall distance minus maximum tool radius.",
+              "Minimum axis-to-wall distance 9.750 mm − maximum socket radius 9.100 mm = 0.650 mm; reserve 0.550 mm. Clearance meets reserve."
+            ],
+            "action": "Proceed to the next documentation gate within this review scope.",
+            "revision": "F"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "search_memory",
+          "input": {
+            "query": "contextcon::formtrace-demo-v1::SYW-12::F",
+            "limit": 5
+          },
+          "output": [
+            {
+              "id": "836a2531-aec4-48d3-ade2-c25670ef91e7",
+              "memory": "contextcon::formtrace-demo-v1::SYW-12::F\n{\"action\":\"Reconcile the listed BOM or route fields with the controlled drawing and repeat review.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-AC63-BOM/E item 20 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.\",\"SYN-AC63-BOM/E item 20 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.\",\"SYN-AC63-BOM/E item 20 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.\",\"SYN-AC63-RT/F op 30 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.\",\"SYN-AC63-RT/F op 30 part_revision=F; SYN-AC63-DWG/F §2 part_revision=F.\",\"SYN-AC63-RT/F op 30 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.\",\"SYN-AC63-RT/F op 30 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.\",\"SYN-AC63-BOM/E item 20 part_revision=E; SYN-AC63-DWG/F §2 part_revision=F.\"],\"revision\":\"F\",\"verdict\":\"correct\"}",
+              "hash": "35d5362c4ad6cb2a6850d8ac5ce9d5ec",
+              "metadata": {
+                "case_id": "SYW-12",
+                "context_key": "contextcon::formtrace-demo-v1::SYW-12::F",
+                "meko_agent_id": "bom-reviewer",
+                "meko_conversation_id": "02b7aeb58057249a7aeb58ae4dcceea2",
+                "meko_datapack_id": "6eb56214-a7cc-4bfe-8694-9589fad968b6",
+                "meko_user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+                "revision": "F"
+              },
+              "score": 0.26435079899654534,
+              "raw_similarity_score": 0.4003480076789856,
+              "created_at": "2026-12-21T20:50:15.163Z",
+              "updated_at": "2026-12-21T20:50:15.164Z",
+              "user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+              "agent_id": "bom-reviewer",
+              "run_id": "02b7aeb58057249a7aeb58ae4dcceea2",
+              "role": "user",
+              "memory_id": "836a2531-aec4-48d3-ade2-c25670ef91e7",
+              "text": "contextcon::formtrace-demo-v1::SYW-12::F\n{\"action\":\"Reconcile the listed BOM or route fields with the controlled drawing and repeat review.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-AC63-BOM/E item 20 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.\",\"SYN-AC63-BOM/E item 20 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.\",\"SYN-AC63-BOM/E item 20 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.\",\"SYN-AC63-RT/F op 30 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.\",\"SYN-AC63-RT/F op 30 part_revision=F; SYN-AC63-DWG/F §2 part_revision=F.\",\"SYN-AC63-RT/F op 30 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.\",\"SYN-AC63-RT/F op 30 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.\",\"SYN-AC63-BOM/E item 20 part_revision=E; SYN-AC63-DWG/F §2 part_revision=F.\"],\"revision\":\"F\",\"verdict\":\"correct\"}"
+            }
+          ]
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "decide",
+          "input": {
+            "process": {
+              "verdict": "release",
+              "evidence": [
+                "SYN-AC63-PKT/F feature review against SYN-ASSY-5: Straight axial insertion near one flat parallel wall; ignore handle swing, angular access, and torque.",
+                "Context reference for method only: Synthetic plane-cylinder geometry: closest wall distance minus maximum tool radius.",
+                "Minimum axis-to-wall distance 9.750 mm − maximum socket radius 9.100 mm = 0.650 mm; reserve 0.550 mm. Clearance meets reserve."
+              ],
+              "action": "Proceed to the next documentation gate within this review scope.",
+              "revision": "F"
+            },
+            "recovered_bom": {
+              "action": "Reconcile the listed BOM or route fields with the controlled drawing and repeat review.",
+              "evidence": [
+                "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+                "SYN-AC63-BOM/E item 20 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.",
+                "SYN-AC63-BOM/E item 20 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.",
+                "SYN-AC63-BOM/E item 20 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.",
+                "SYN-AC63-RT/F op 30 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.",
+                "SYN-AC63-RT/F op 30 part_revision=F; SYN-AC63-DWG/F §2 part_revision=F.",
+                "SYN-AC63-RT/F op 30 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.",
+                "SYN-AC63-RT/F op 30 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.",
+                "SYN-AC63-BOM/E item 20 part_revision=E; SYN-AC63-DWG/F §2 part_revision=F."
+              ],
+              "revision": "F",
+              "verdict": "correct"
+            },
+            "context_status": "was verified"
+          },
+          "output": {
+            "verdict": "correct",
+            "basis": "Process check returned release; same-revision BOM review returned correct. The more restrictive verdict governs.",
+            "process_only": "release",
+            "context_influenced_verdict": true
+          }
+        }
+      ]
+    }
+  ],
+  "audit_digest": "cae1fa13dd38c721cc6f6f180b4fa25bf4d0b0a868b61c4957e9d514e39ea853"
+}

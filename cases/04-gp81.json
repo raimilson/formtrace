@@ -1,0 +1,48 @@
+{
+  "id": "SYW-04",
+  "title": "Guide pocket with independent wall and floor radii",
+  "revision": "D",
+  "documents": {
+    "drawing": {
+      "part_number": "SYN-GP81",
+      "part_revision": "D",
+      "material": "SYN-AL2",
+      "stock_thickness_mm": 9.5,
+      "ref": "SYN-GP81-DWG/D \u00a72"
+    },
+    "bom": {
+      "part_number": "SYN-GP81",
+      "part_revision": "D",
+      "material": "SYN-AL2",
+      "stock_thickness_mm": 9.5,
+      "ref": "SYN-GP81-BOM/D item 20"
+    },
+    "route": {
+      "part_number": "SYN-GP81",
+      "part_revision": "D",
+      "material": "SYN-AL2",
+      "stock_thickness_mm": 9.5,
+      "ref": "SYN-GP81-RT/D op 30"
+    }
+  },
+  "policy": {
+    "document_rule": "SYN-DOC-1",
+    "process_rule": {
+      "radial_reserve_mm": 0.18,
+      "ref": "SYN-MILL-4",
+      "scope": "Concave wall corner in the plane normal to an axially approaching cutter.",
+      "method_reference": "https://www.protolabs.com/services/cnc-machining/cnc-milling/design-guidelines/"
+    }
+  },
+  "process": {
+    "ref": "SYN-GP81-PKT/D feature review",
+    "kind": "milling",
+    "part_revision": "D",
+    "geometry": "concave_planar_wall",
+    "approach": "axial",
+    "cutter_max_diameter_mm": 5.7,
+    "corner_nominal_mm": 3.18,
+    "corner_minus_mm": 0.15,
+    "floor_fillet_mm": 0.25
+  }
+}

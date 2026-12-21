@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "mode": "meko",
+  "run_id": "formtrace-corrected-v1",
+  "decisions": [
+    {
+      "case": {
+        "id": "SYW-12",
+        "title": "Service plate receives a fastener-axis offset",
+        "revision": "F",
+        "documents": {
+          "drawing": {
+            "part_number": "SYN-AC63",
+            "part_revision": "F",
+            "material": "SYN-AL6",
+            "stock_thickness_mm": 4.8,
+            "ref": "SYN-AC63-DWG/F §2"
+          },
+          "bom": {
+            "part_number": "SYN-AC63",
+            "part_revision": "F",
+            "material": "SYN-AL6",
+            "stock_thickness_mm": 4.8,
+            "ref": "SYN-AC63-BOM/F item 20"
+          },
+          "route": {
+            "part_number": "SYN-AC63",
+            "part_revision": "F",
+            "material": "SYN-AL6",
+            "stock_thickness_mm": 4.8,
+            "ref": "SYN-AC63-RT/F op 30"
+          }
+        },
+        "policy": {
+          "document_rule": "SYN-DOC-1",
+          "process_rule": {
+            "minimum_clearance_mm": 0.55,
+            "ref": "SYN-ASSY-5",
+            "scope": "Straight axial insertion near one flat parallel wall; ignore handle swing, angular access, and torque.",
+            "method_reference": "Synthetic plane-cylinder geometry: closest wall distance minus maximum tool radius."
+          }
+        },
+        "process": {
+          "ref": "SYN-AC63-PKT/F feature review",
+          "kind": "socket",
+          "part_revision": "F",
+          "pose": "final_axial_insertion",
+          "obstacle": "flat_parallel_wall",
+          "socket_max_diameter_mm": 18.2,
+          "axis_to_wall_minus_mm": 0.28,
+          "axis_to_wall_mm": 10.03
+        }
+      },
+      "events": [
+        {
+          "actor": "bom-reviewer",
+          "tool": "review_bom",
+          "input": {
+            "case_digest": "ec376e274f61dc5fe87f9cdd9aa3554be31c17f70702852f8c5452149abd140e"
+          },
+          "output": {
+            "verdict": "release",
+            "evidence": [
+              "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+              "SYN-AC63-BOM/F item 20 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.",
+              "SYN-AC63-BOM/F item 20 part_revision=F; SYN-AC63-DWG/F §2 part_revision=F.",
+              "SYN-AC63-BOM/F item 20 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.",
+              "SYN-AC63-BOM/F item 20 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.",
+              "SYN-AC63-RT/F op 30 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.",
+              "SYN-AC63-RT/F op 30 part_revision=F; SYN-AC63-DWG/F §2 part_revision=F.",
+              "SYN-AC63-RT/F op 30 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.",
+              "SYN-AC63-RT/F op 30 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8."
+            ],
+            "action": "Proceed to the next documentation gate within this review scope.",
+            "revision": "F"
+          }
+        },
+        {
+          "actor": "bom-reviewer",
+          "tool": "add_memory",
+          "input": {
+            "text": "contextcon::formtrace-corrected-v1::SYW-12::F\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-AC63-BOM/F item 20 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.\",\"SYN-AC63-BOM/F item 20 part_revision=F; SYN-AC63-DWG/F §2 part_revision=F.\",\"SYN-AC63-BOM/F item 20 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.\",\"SYN-AC63-BOM/F item 20 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.\",\"SYN-AC63-RT/F op 30 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.\",\"SYN-AC63-RT/F op 30 part_revision=F; SYN-AC63-DWG/F §2 part_revision=F.\",\"SYN-AC63-RT/F op 30 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.\",\"SYN-AC63-RT/F op 30 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.\"],\"revision\":\"F\",\"verdict\":\"release\"}",
+            "content_digest": "5c7cd87cbb9760a7fdf8f5099f681d6fbccca43b9590a4c9d8351b6cefa4c946",
+            "metadata": {
+              "context_key": "contextcon::formtrace-corrected-v1::SYW-12::F",
+              "case_id": "SYW-12",
+              "revision": "F"
+            }
+          },
+          "output": {
+            "id": "ce3b3748-8d3e-4d66-b6be-e942cb5fe446",
+            "memory": "contextcon::formtrace-corrected-v1::SYW-12::F\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-AC63-BOM/F item 20 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.\",\"SYN-AC63-BOM/F item 20 part_revision=F; SYN-AC63-DWG/F §2 part_revision=F.\",\"SYN-AC63-BOM/F item 20 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.\",\"SYN-AC63-BOM/F item 20 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.\",\"SYN-AC63-RT/F op 30 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.\",\"SYN-AC63-RT/F op 30 part_revision=F; SYN-AC63-DWG/F §2 part_revision=F.\",\"SYN-AC63-RT/F op 30 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.\",\"SYN-AC63-RT/F op 30 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.\"],\"revision\":\"F\",\"verdict\":\"release\"}",
+            "event": "ADD",
+            "actor_id": null,
+            "role": "user",
+            "memory_id": "ce3b3748-8d3e-4d66-b6be-e942cb5fe446",
+            "text": "contextcon::formtrace-corrected-v1::SYW-12::F\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-AC63-BOM/F item 20 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.\",\"SYN-AC63-BOM/F item 20 part_revision=F; SYN-AC63-DWG/F §2 part_revision=F.\",\"SYN-AC63-BOM/F item 20 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.\",\"SYN-AC63-BOM/F item 20 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.\",\"SYN-AC63-RT/F op 30 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.\",\"SYN-AC63-RT/F op 30 part_revision=F; SYN-AC63-DWG/F §2 part_revision=F.\",\"SYN-AC63-RT/F op 30 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.\",\"SYN-AC63-RT/F op 30 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.\"],\"revision\":\"F\",\"verdict\":\"release\"}"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "verify_process",
+          "input": {
+            "case_digest": "ec376e274f61dc5fe87f9cdd9aa3554be31c17f70702852f8c5452149abd140e"
+          },
+          "output": {
+            "verdict": "release",
+            "evidence": [
+              "SYN-AC63-PKT/F feature review against SYN-ASSY-5: Straight axial insertion near one flat parallel wall; ignore handle swing, angular access, and torque.",
+              "Context reference for method only: Synthetic plane-cylinder geometry: closest wall distance minus maximum tool radius.",
+              "Minimum axis-to-wall distance 9.750 mm − maximum socket radius 9.100 mm = 0.650 mm; reserve 0.550 mm. Clearance meets reserve."
+            ],
+            "action": "Proceed to the next documentation gate within this review scope.",
+            "revision": "F"
+          }
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "search_memory",
+          "input": {
+            "query": "contextcon::formtrace-corrected-v1::SYW-12::F",
+            "limit": 5
+          },
+          "output": [
+            {
+              "id": "ce3b3748-8d3e-4d66-b6be-e942cb5fe446",
+              "memory": "contextcon::formtrace-corrected-v1::SYW-12::F\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-AC63-BOM/F item 20 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.\",\"SYN-AC63-BOM/F item 20 part_revision=F; SYN-AC63-DWG/F §2 part_revision=F.\",\"SYN-AC63-BOM/F item 20 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.\",\"SYN-AC63-BOM/F item 20 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.\",\"SYN-AC63-RT/F op 30 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.\",\"SYN-AC63-RT/F op 30 part_revision=F; SYN-AC63-DWG/F §2 part_revision=F.\",\"SYN-AC63-RT/F op 30 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.\",\"SYN-AC63-RT/F op 30 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.\"],\"revision\":\"F\",\"verdict\":\"release\"}",
+              "hash": "555bd509432c58f4d3fe3de0f4f1ceda",
+              "metadata": {
+                "case_id": "SYW-12",
+                "context_key": "contextcon::formtrace-corrected-v1::SYW-12::F",
+                "meko_agent_id": "bom-reviewer",
+                "meko_conversation_id": "0c66d3442da82a6987318c184820cd3d",
+                "meko_datapack_id": "6eb56214-a7cc-4bfe-8694-9589fad968b6",
+                "meko_user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+                "revision": "F"
+              },
+              "score": 0.2806609201618802,
+              "raw_similarity_score": 0.4626777768135071,
+              "created_at": "2026-12-21T20:50:15.472Z",
+              "updated_at": "2026-12-21T20:50:15.473Z",
+              "user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+              "agent_id": "bom-reviewer",
+              "run_id": "0c66d3442da82a6987318c184820cd3d",
+              "role": "user",
+              "memory_id": "ce3b3748-8d3e-4d66-b6be-e942cb5fe446",
+              "text": "contextcon::formtrace-corrected-v1::SYW-12::F\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-AC63-BOM/F item 20 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.\",\"SYN-AC63-BOM/F item 20 part_revision=F; SYN-AC63-DWG/F §2 part_revision=F.\",\"SYN-AC63-BOM/F item 20 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.\",\"SYN-AC63-BOM/F item 20 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.\",\"SYN-AC63-RT/F op 30 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.\",\"SYN-AC63-RT/F op 30 part_revision=F; SYN-AC63-DWG/F §2 part_revision=F.\",\"SYN-AC63-RT/F op 30 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.\",\"SYN-AC63-RT/F op 30 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.\"],\"revision\":\"F\",\"verdict\":\"release\"}"
+            }
+          ]
+        },
+        {
+          "actor": "process-verifier",
+          "tool": "decide",
+          "input": {
+            "process": {
+              "verdict": "release",
+              "evidence": [
+                "SYN-AC63-PKT/F feature review against SYN-ASSY-5: Straight axial insertion near one flat parallel wall; ignore handle swing, angular access, and torque.",
+                "Context reference for method only: Synthetic plane-cylinder geometry: closest wall distance minus maximum tool radius.",
+                "Minimum axis-to-wall distance 9.750 mm − maximum socket radius 9.100 mm = 0.650 mm; reserve 0.550 mm. Clearance meets reserve."
+              ],
+              "action": "Proceed to the next documentation gate within this review scope.",
+              "revision": "F"
+            },
+            "recovered_bom": {
+              "action": "Proceed to the next documentation gate within this review scope.",
+              "evidence": [
+                "SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).",
+                "SYN-AC63-BOM/F item 20 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.",
+                "SYN-AC63-BOM/F item 20 part_revision=F; SYN-AC63-DWG/F §2 part_revision=F.",
+                "SYN-AC63-BOM/F item 20 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.",
+                "SYN-AC63-BOM/F item 20 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.",
+                "SYN-AC63-RT/F op 30 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.",
+                "SYN-AC63-RT/F op 30 part_revision=F; SYN-AC63-DWG/F §2 part_revision=F.",
+                "SYN-AC63-RT/F op 30 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.",
+                "SYN-AC63-RT/F op 30 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8."
+              ],
+              "revision": "F",
+              "verdict": "release"
+            },
+            "context_status": "was verified"
+          },
+          "output": {
+            "verdict": "release",
+            "basis": "Process check returned release; same-revision BOM review returned release. The more restrictive verdict governs.",
+            "process_only": "release",
+            "context_influenced_verdict": false
+          }
+        }
+      ]
+    }
+  ],
+  "audit_digest": "87b18fa9638919c35b43ef158e55d9987feff2c66798203c6941b9781d010d5e"
+}

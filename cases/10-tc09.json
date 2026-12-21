@@ -1,0 +1,47 @@
+{
+  "id": "SYW-10",
+  "title": "Ideal blank entered for tooling release",
+  "revision": "D",
+  "documents": {
+    "drawing": {
+      "part_number": "SYN-TC09",
+      "part_revision": "D",
+      "material": "SYN-ST2",
+      "stock_thickness_mm": 0.88,
+      "ref": "SYN-TC09-DWG/D \u00a72"
+    },
+    "bom": {
+      "part_number": "SYN-TC09",
+      "part_revision": "D",
+      "material": "SYN-ST2",
+      "stock_thickness_mm": 0.88,
+      "ref": "SYN-TC09-BOM/D item 20"
+    },
+    "route": {
+      "part_number": "SYN-TC09",
+      "part_revision": "D",
+      "material": "SYN-ST2",
+      "stock_thickness_mm": 0.83,
+      "ref": "SYN-TC09-RT/D op 30"
+    }
+  },
+  "policy": {
+    "document_rule": "SYN-DOC-1",
+    "process_rule": {
+      "max_arithmetic_error_mm": 0.2,
+      "ref": "SYN-FORM-8",
+      "scope": "Ideal mid-surface area balance for a thin unflanged cylindrical cup, excluding corner radius and trim.",
+      "method_reference": "https://akbis.gantep.edu.tr/yonetim/upload/files/148576-2617.pdf#page=30"
+    }
+  },
+  "process": {
+    "ref": "SYN-TC09-PKT/D feature review",
+    "kind": "draw",
+    "part_revision": "D",
+    "model": "unflanged_cylinder_constant_thickness_mid_surface",
+    "mid_diameter_mm": 38.25,
+    "straight_height_mm": 7.2,
+    "reported_ideal_mm": 50.64,
+    "intended_use": "manufacturing_blank"
+  }
+}

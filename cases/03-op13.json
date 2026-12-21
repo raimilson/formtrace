@@ -1,0 +1,48 @@
+{
+  "id": "SYW-03",
+  "title": "Optical stop pocket with a floor-fillet callout",
+  "revision": "B",
+  "documents": {
+    "drawing": {
+      "part_number": "SYN-OP13",
+      "part_revision": "B",
+      "material": "SYN-AL4",
+      "stock_thickness_mm": 7.6,
+      "ref": "SYN-OP13-DWG/B \u00a72"
+    },
+    "bom": {
+      "part_number": "SYN-OP13",
+      "part_revision": "B",
+      "material": "SYN-AL4",
+      "stock_thickness_mm": 7.6,
+      "ref": "SYN-OP13-BOM/B item 20"
+    },
+    "route": {
+      "part_number": "SYN-OP13",
+      "part_revision": "B",
+      "material": "SYN-AL4",
+      "stock_thickness_mm": 7.6,
+      "ref": "SYN-OP13-RT/B op 30"
+    }
+  },
+  "policy": {
+    "document_rule": "SYN-DOC-1",
+    "process_rule": {
+      "radial_reserve_mm": 0.18,
+      "ref": "SYN-MILL-4",
+      "scope": "Concave wall corner in the plane normal to an axially approaching cutter.",
+      "method_reference": "https://www.protolabs.com/services/cnc-machining/cnc-milling/design-guidelines/"
+    }
+  },
+  "process": {
+    "ref": "SYN-OP13-PKT/B feature review",
+    "kind": "milling",
+    "part_revision": "B",
+    "geometry": "concave_planar_wall",
+    "approach": "axial",
+    "cutter_max_diameter_mm": 5.7,
+    "corner_nominal_mm": 2.96,
+    "corner_minus_mm": 0.11,
+    "floor_fillet_mm": 0.4
+  }
+}

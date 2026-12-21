@@ -1,0 +1,54 @@
+{
+  "id": "SYW-01",
+  "title": "Sensor flag flat pattern",
+  "revision": "C",
+  "documents": {
+    "drawing": {
+      "part_number": "SYN-SF27",
+      "part_revision": "C",
+      "material": "SYN-ST1",
+      "stock_thickness_mm": 1.35,
+      "ref": "SYN-SF27-DWG/C \u00a72"
+    },
+    "bom": {
+      "part_number": "SYN-SF27",
+      "part_revision": "C",
+      "material": "SYN-ST1",
+      "stock_thickness_mm": 1.35,
+      "ref": "SYN-SF27-BOM/C item 20"
+    },
+    "route": {
+      "part_number": "SYN-SF27",
+      "part_revision": "C",
+      "material": "SYN-ST1",
+      "stock_thickness_mm": 1.35,
+      "ref": "SYN-SF27-RT/C op 30"
+    }
+  },
+  "policy": {
+    "document_rule": "SYN-DOC-1",
+    "process_rule": {
+      "max_flat_error_mm": 0.12,
+      "ref": "SYN-BEND-2",
+      "scope": "Single bend, tangent straight lengths and setup-specific synthetic coupon. Turn is the rotation from flat.",
+      "method_reference": "https://help.autodesk.com/cloudhelp/ENU/Fusion-Sheet-Metal/files/SM-RULES-REF.htm"
+    }
+  },
+  "process": {
+    "ref": "SYN-SF27-PKT/C feature review",
+    "kind": "bend",
+    "part_revision": "C",
+    "length_reference": "straight_to_tangent",
+    "coupon_setup": "die-slot-11",
+    "planned_setup": "die-slot-11",
+    "coupon_k": 0.36,
+    "turn_deg": 73,
+    "inside_radius_mm": 1.85,
+    "thickness_mm": 1.35,
+    "straight_a_mm": 27.8,
+    "straight_b_mm": 14.6,
+    "coupon_ref": "CUP-73/C row 8",
+    "coupon_part_revision": "C",
+    "declared_flat_mm": 45.38
+  }
+}

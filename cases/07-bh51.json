@@ -1,0 +1,48 @@
+{
+  "id": "SYW-07",
+  "title": "Boss section screened with worst-case wall thickness",
+  "revision": "G",
+  "documents": {
+    "drawing": {
+      "part_number": "SYN-BH51",
+      "part_revision": "G",
+      "material": "SYN-P3",
+      "stock_thickness_mm": 2.65,
+      "ref": "SYN-BH51-DWG/G \u00a72"
+    },
+    "bom": {
+      "part_number": "SYN-BH51",
+      "part_revision": "G",
+      "material": "SYN-P2",
+      "stock_thickness_mm": 2.65,
+      "ref": "SYN-BH51-BOM/G item 20"
+    },
+    "route": {
+      "part_number": "SYN-BH51",
+      "part_revision": "G",
+      "material": "SYN-P3",
+      "stock_thickness_mm": 2.65,
+      "ref": "SYN-BH51-RT/G op 30"
+    }
+  },
+  "policy": {
+    "document_rule": "SYN-DOC-1",
+    "process_rule": {
+      "max_local_to_wall": 1.45,
+      "ref": "SYN-MOLD-7",
+      "scope": "Normal section at a molded wall-to-boss junction. Section ratio is an internal screening threshold.",
+      "method_reference": "https://www.protolabs.com/en-gb/resources/design-tips/design-essentials-for-injection-moulding/"
+    }
+  },
+  "process": {
+    "ref": "SYN-BH51-PKT/G feature review",
+    "kind": "wall",
+    "part_revision": "G",
+    "section_basis": "normal_thickness",
+    "wall_mm": 2.65,
+    "wall_minus_mm": 0.15,
+    "junction_plus_mm": 0.08,
+    "section_ref": "SYN-BH51-DWG/G section A-A",
+    "junction_mm": 3.71
+  }
+}

@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00.000 --> 00:05.839
+FormTrace reviews manufacturing documents and records the
+evidence behind every disposition.
+
+00:05.839 --> 00:13.753
+This run covers twelve synthetic cases. Case twelve shows why
+a process check and a bill of materials need shared context.
+
+00:13.753 --> 00:19.462
+The service plate drawing and routing are on revision F, but
+the bill of materials is on revision E.
+
+00:19.462 --> 00:28.143
+The socket clearance is zero point six five millimeters, above
+the required zero point five five. The process check therefore
+passes.
+
+00:28.143 --> 00:32.041
+The bill of materials reviewer writes the revision finding to
+Meko.
+
+00:32.041 --> 00:41.615
+In a separate conversation, the process verifier retrieves
+that same memory. The native trace preserves the matching
+memory identifier and the search call.
+
+00:41.615 --> 00:46.860
+The combined outcome requires correction. Now compare the
+corrected bill of materials.
+
+00:46.860 --> 00:55.086
+A second Meko run uses revision F. The geometry and clearance
+are unchanged. The combined outcome now releases the document
+package.
+
+00:55.086 --> 01:00.412
+The implementation uses explicit engineering checks and a
+revision scoped memory lookup.
+
+01:00.412 --> 01:07.827
+The verifier checks the retrieved content against the recorded
+write. Missing or inconsistent evidence goes to human review.
+
+01:07.827 --> 01:13.270
+The replay command checks the audit and recomputes each
+verdict from the recorded inputs and evidence.
+
+01:13.270 --> 01:17.589
+All twelve original decisions and the corrected case replayed
+successfully.

@@ -1,0 +1,54 @@
+{
+  "id": "SYW-02",
+  "title": "Guard return flange reissued with outside dimensions",
+  "revision": "F",
+  "documents": {
+    "drawing": {
+      "part_number": "SYN-GR64",
+      "part_revision": "F",
+      "material": "SYN-ST3",
+      "stock_thickness_mm": 1.15,
+      "ref": "SYN-GR64-DWG/F \u00a72"
+    },
+    "bom": {
+      "part_number": "SYN-GR64",
+      "part_revision": "F",
+      "material": "SYN-ST3",
+      "stock_thickness_mm": 1.15,
+      "ref": "SYN-GR64-BOM/F item 20"
+    },
+    "route": {
+      "part_number": "SYN-GR64",
+      "part_revision": "E",
+      "material": "SYN-ST3",
+      "stock_thickness_mm": 1.15,
+      "ref": "SYN-GR64-RT/E op 30"
+    }
+  },
+  "policy": {
+    "document_rule": "SYN-DOC-1",
+    "process_rule": {
+      "max_flat_error_mm": 0.12,
+      "ref": "SYN-BEND-2",
+      "scope": "Single bend, tangent straight lengths and setup-specific synthetic coupon. Turn is the rotation from flat.",
+      "method_reference": "https://help.autodesk.com/cloudhelp/ENU/Fusion-Sheet-Metal/files/SM-RULES-REF.htm"
+    }
+  },
+  "process": {
+    "ref": "SYN-GR64-PKT/F feature review",
+    "kind": "bend",
+    "part_revision": "F",
+    "length_reference": "outside_intersection",
+    "coupon_setup": "die-slot-11",
+    "planned_setup": "die-slot-11",
+    "coupon_k": 0.36,
+    "turn_deg": 63,
+    "inside_radius_mm": 1.6,
+    "thickness_mm": 1.15,
+    "straight_a_mm": 31.6,
+    "straight_b_mm": 19.4,
+    "coupon_ref": "CUP-63/F row 4",
+    "coupon_part_revision": "F",
+    "declared_flat_mm": 53.2
+  }
+}

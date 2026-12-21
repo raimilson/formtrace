@@ -1,0 +1,47 @@
+{
+  "id": "SYW-12",
+  "title": "Service plate receives a fastener-axis offset",
+  "revision": "F",
+  "documents": {
+    "drawing": {
+      "part_number": "SYN-AC63",
+      "part_revision": "F",
+      "material": "SYN-AL6",
+      "stock_thickness_mm": 4.8,
+      "ref": "SYN-AC63-DWG/F \u00a72"
+    },
+    "bom": {
+      "part_number": "SYN-AC63",
+      "part_revision": "E",
+      "material": "SYN-AL6",
+      "stock_thickness_mm": 4.8,
+      "ref": "SYN-AC63-BOM/E item 20"
+    },
+    "route": {
+      "part_number": "SYN-AC63",
+      "part_revision": "F",
+      "material": "SYN-AL6",
+      "stock_thickness_mm": 4.8,
+      "ref": "SYN-AC63-RT/F op 30"
+    }
+  },
+  "policy": {
+    "document_rule": "SYN-DOC-1",
+    "process_rule": {
+      "minimum_clearance_mm": 0.55,
+      "ref": "SYN-ASSY-5",
+      "scope": "Straight axial insertion near one flat parallel wall; ignore handle swing, angular access, and torque.",
+      "method_reference": "Synthetic plane-cylinder geometry: closest wall distance minus maximum tool radius."
+    }
+  },
+  "process": {
+    "ref": "SYN-AC63-PKT/F feature review",
+    "kind": "socket",
+    "part_revision": "F",
+    "pose": "final_axial_insertion",
+    "obstacle": "flat_parallel_wall",
+    "socket_max_diameter_mm": 18.2,
+    "axis_to_wall_minus_mm": 0.28,
+    "axis_to_wall_mm": 10.03
+  }
+}

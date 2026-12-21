@@ -1,0 +1,47 @@
+{
+  "id": "SYW-11",
+  "title": "Service socket clears its wall but misses reserve",
+  "revision": "C",
+  "documents": {
+    "drawing": {
+      "part_number": "SYN-SA83",
+      "part_revision": "C",
+      "material": "SYN-AL7",
+      "stock_thickness_mm": 4.15,
+      "ref": "SYN-SA83-DWG/C \u00a72"
+    },
+    "bom": {
+      "part_number": "SYN-SA83",
+      "part_revision": "C",
+      "material": "SYN-AL7",
+      "stock_thickness_mm": 4.15,
+      "ref": "SYN-SA83-BOM/C item 20"
+    },
+    "route": {
+      "part_number": "SYN-SA83",
+      "part_revision": "C",
+      "material": "SYN-AL7",
+      "stock_thickness_mm": 4.15,
+      "ref": "SYN-SA83-RT/C op 30"
+    }
+  },
+  "policy": {
+    "document_rule": "SYN-DOC-1",
+    "process_rule": {
+      "minimum_clearance_mm": 0.55,
+      "ref": "SYN-ASSY-5",
+      "scope": "Straight axial insertion near one flat parallel wall; ignore handle swing, angular access, and torque.",
+      "method_reference": "Synthetic plane-cylinder geometry: closest wall distance minus maximum tool radius."
+    }
+  },
+  "process": {
+    "ref": "SYN-SA83-PKT/C feature review",
+    "kind": "socket",
+    "part_revision": "C",
+    "pose": "final_axial_insertion",
+    "obstacle": "flat_parallel_wall",
+    "socket_max_diameter_mm": 18.2,
+    "axis_to_wall_minus_mm": 0.28,
+    "axis_to_wall_mm": 9.76
+  }
+}

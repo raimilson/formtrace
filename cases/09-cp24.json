@@ -1,0 +1,47 @@
+{
+  "id": "SYW-09",
+  "title": "Cup worksheet counts the feed annulus twice",
+  "revision": "B",
+  "documents": {
+    "drawing": {
+      "part_number": "SYN-CP24",
+      "part_revision": "B",
+      "material": "SYN-ST6",
+      "stock_thickness_mm": 0.73,
+      "ref": "SYN-CP24-DWG/B \u00a72"
+    },
+    "bom": {
+      "part_number": "SYN-CP24",
+      "part_revision": "B",
+      "material": "SYN-ST6",
+      "stock_thickness_mm": 0.73,
+      "ref": "SYN-CP24-BOM/B item 20"
+    },
+    "route": {
+      "part_number": "SYN-CP24",
+      "part_revision": "B",
+      "material": "SYN-ST6",
+      "stock_thickness_mm": 0.73,
+      "ref": "SYN-CP24-RT/B op 30"
+    }
+  },
+  "policy": {
+    "document_rule": "SYN-DOC-1",
+    "process_rule": {
+      "max_arithmetic_error_mm": 0.2,
+      "ref": "SYN-FORM-8",
+      "scope": "Ideal mid-surface area balance for a thin unflanged cylindrical cup, excluding corner radius and trim.",
+      "method_reference": "https://akbis.gantep.edu.tr/yonetim/upload/files/148576-2617.pdf#page=30"
+    }
+  },
+  "process": {
+    "ref": "SYN-CP24-PKT/B feature review",
+    "kind": "draw",
+    "part_revision": "B",
+    "model": "unflanged_cylinder_constant_thickness_mid_surface",
+    "mid_diameter_mm": 43.5,
+    "straight_height_mm": 9.25,
+    "reported_ideal_mm": 71.49,
+    "intended_use": "study_only"
+  }
+}

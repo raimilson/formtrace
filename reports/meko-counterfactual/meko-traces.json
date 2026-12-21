@@ -1,0 +1,140 @@
+{
+  "SYW-12": {
+    "bom-reviewer": {
+      "data": {
+        "conversation": {
+          "id": "0c66d3442da82a6987318c184820cd3d",
+          "agent_id": "bom-reviewer",
+          "title": "FormTrace contextcon::formtrace-corrected-v1::SYW-12::F bom-reviewer",
+          "started_at": "2026-12-21T20:50:15.449215Z",
+          "last_activity_at": "2026-12-21T20:50:15.489Z",
+          "first_message": "Review SYW-12 document revision F",
+          "messages": 1,
+          "memories_added": 1,
+          "llm_calls": 0,
+          "user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+          "thread": [
+            {
+              "message_id": "1a444e124a42ca48cc9e05cb511690fa",
+              "observation_id": "1a444e124a42ca48cc9e05cb511690fa",
+              "started_at": "2026-12-21T20:50:15.489Z",
+              "input": "Review SYW-12 document revision F",
+              "output": "release",
+              "reasoning": "Proceed to the next documentation gate within this review scope.",
+              "plan": [
+                "Read revisioned drawing, BOM and routing",
+                "Write the BOM finding to shared memory"
+              ],
+              "latency_ms": 0,
+              "memories_extracted": 1,
+              "memory_ids": [
+                "ce3b3748-8d3e-4d66-b6be-e942cb5fe446"
+              ],
+              "memory_texts": [
+                "contextcon::formtrace-corrected-v1::SYW-12::F\n{\"action\":\"Proceed to the next documentation gate within this review scope.\",\"evidence\":[\"SYN-DOC-1: drawing is the baseline for part, revision, material and stock thickness (mm).\",\"SYN-AC63-BOM/F item 20 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.\",\"SYN-AC63-BOM/F item 20 part_revision=F; SYN-AC63-DWG/F §2 part_revision=F.\",\"SYN-AC63-BOM/F item 20 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.\",\"SYN-AC63-BOM/F item 20 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.\",\"SYN-AC63-RT/F op 30 part_number=SYN-AC63; SYN-AC63-DWG/F §2 part_number=SYN-AC63.\",\"SYN-AC63-RT/F op 30 part_revision=F; SYN-AC63-DWG/F §2 part_revision=F.\",\"SYN-AC63-RT/F op 30 material=SYN-AL6; SYN-AC63-DWG/F §2 material=SYN-AL6.\",\"SYN-AC63-RT/F op 30 stock_thickness_mm=4.8; SYN-AC63-DWG/F §2 stock_thickness_mm=4.8.\"],\"revision\":\"F\",\"verdict\":\"release\"}"
+              ],
+              "promoted_memory_ids": [],
+              "promoted_memory_texts": [],
+              "llm_calls": 0,
+              "total_tokens": 0,
+              "calls": [
+                {
+                  "agent_id": "bom-reviewer",
+                  "at": "2026-12-21T20:50:15.450032Z",
+                  "conversation_n": 0,
+                  "error_code": "",
+                  "id": 108,
+                  "kb_n": 0,
+                  "memory_n": 0,
+                  "ms": 24,
+                  "ok": true,
+                  "read_only": false,
+                  "steps": [],
+                  "tool": "memory_add"
+                }
+              ]
+            }
+          ],
+          "thread_limit": 100,
+          "thread_offset": 0,
+          "thread_has_more": false,
+          "can_index": false
+        },
+        "datapack_id": "6eb56214-a7cc-4bfe-8694-9589fad968b6",
+        "datapack_name": "default",
+        "langfuse_project_id": null
+      }
+    },
+    "process-verifier": {
+      "data": {
+        "conversation": {
+          "id": "aee9aa8e9a67c36c04d605fab26d1045",
+          "agent_id": "process-verifier",
+          "title": "FormTrace contextcon::formtrace-corrected-v1::SYW-12::F process-verifier",
+          "started_at": "2026-12-21T20:50:15.476681Z",
+          "last_activity_at": "2026-12-21T20:50:15.492289Z",
+          "first_message": "Review SYW-12 document revision F",
+          "messages": 1,
+          "memories_added": 0,
+          "llm_calls": 0,
+          "user_id": "b01f96df-df15-47d6-9f3f-6348ad5806cf",
+          "thread": [
+            {
+              "message_id": "cb6575e4fb860588adfd62c7b35f957a",
+              "observation_id": "cb6575e4fb860588adfd62c7b35f957a",
+              "started_at": "2026-12-21T20:50:15.492289Z",
+              "input": "Review SYW-12 document revision F",
+              "output": "release",
+              "reasoning": "Process check returned release; same-revision BOM review returned release. The more restrictive verdict governs.",
+              "plan": [
+                "Check process constraints",
+                "Retrieve the same-revision BOM finding",
+                "Decide document disposition"
+              ],
+              "latency_ms": 0,
+              "memories_extracted": 0,
+              "memory_ids": [],
+              "memory_texts": [],
+              "promoted_memory_ids": [],
+              "promoted_memory_texts": [],
+              "llm_calls": 0,
+              "total_tokens": 0,
+              "calls": [
+                {
+                  "agent_id": "process-verifier",
+                  "at": "2026-12-21T20:50:15.478064Z",
+                  "conversation_n": 0,
+                  "error_code": "",
+                  "id": 110,
+                  "kb_n": 0,
+                  "memory_n": 1,
+                  "ms": 8,
+                  "ok": true,
+                  "read_only": true,
+                  "steps": [
+                    {
+                      "step": "memory_search",
+                      "ms": 8,
+                      "n": 1,
+                      "ids": [
+                        "ce3b3748-8d3e-4d66-b6be-e942cb5fe446"
+                      ]
+                    }
+                  ],
+                  "tool": "memory_search"
+                }
+              ]
+            }
+          ],
+          "thread_limit": 100,
+          "thread_offset": 0,
+          "thread_has_more": false,
+          "can_index": false
+        },
+        "datapack_id": "6eb56214-a7cc-4bfe-8694-9589fad968b6",
+        "datapack_name": "default",
+        "langfuse_project_id": null
+      }
+    }
+  }
+}

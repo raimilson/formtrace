@@ -1,0 +1,48 @@
+{
+  "id": "SYW-08",
+  "title": "Core relief with a consistent part packet",
+  "revision": "H",
+  "documents": {
+    "drawing": {
+      "part_number": "SYN-VL06",
+      "part_revision": "H",
+      "material": "SYN-P5",
+      "stock_thickness_mm": 2.65,
+      "ref": "SYN-VL06-DWG/H \u00a72"
+    },
+    "bom": {
+      "part_number": "SYN-VL06",
+      "part_revision": "H",
+      "material": "SYN-P5",
+      "stock_thickness_mm": 2.65,
+      "ref": "SYN-VL06-BOM/H item 20"
+    },
+    "route": {
+      "part_number": "SYN-VL06",
+      "part_revision": "H",
+      "material": "SYN-P5",
+      "stock_thickness_mm": 2.65,
+      "ref": "SYN-VL06-RT/H op 30"
+    }
+  },
+  "policy": {
+    "document_rule": "SYN-DOC-1",
+    "process_rule": {
+      "max_local_to_wall": 1.45,
+      "ref": "SYN-MOLD-7",
+      "scope": "Normal section at a molded wall-to-boss junction. Section ratio is an internal screening threshold.",
+      "method_reference": "https://www.protolabs.com/en-gb/resources/design-tips/design-essentials-for-injection-moulding/"
+    }
+  },
+  "process": {
+    "ref": "SYN-VL06-PKT/H feature review",
+    "kind": "wall",
+    "part_revision": "H",
+    "section_basis": "normal_thickness",
+    "wall_mm": 2.65,
+    "wall_minus_mm": 0.15,
+    "junction_plus_mm": 0.08,
+    "section_ref": "SYN-VL06-DWG/H section D-D",
+    "junction_mm": 3.49
+  }
+}
